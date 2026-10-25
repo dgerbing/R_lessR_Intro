@@ -283,7 +283,7 @@ ul.task-list li input[type="checkbox"] {
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">Sep 27, 2026 11:39 am</p>
+        <p class="date">Oct 25, 2026 07:49 pm</p>
       </div>
     </div>
     
@@ -380,12 +380,12 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="report-generation" class="level2" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="report-generation"><span class="header-section-number">4.1</span> Report Generation</h2>
-<p><span class="newthought">Follow one of three methods for reporting your R analysis results.</span> You choose the method. The simplest method is a manual copy and paste from R output, text and graphics, into a word processing document such as Word. Or, let R do the work for you, using one of two methods: Compile Report or Quarto. The Quarto method is ultimately the most useful but any method works.</p>
+<p><span class="newthought">Follow one of three methods for reporting your R analysis results.</span> You choose the method. The simplest method is a manual copy and paste from R output, text and graphics, into a word processing document such as Word. Or, let R do the work for you, using one of two methods: Compile Report or Quarto. The Quarto method is ultimately the most useful, but any method works.</p>
 <section id="figures" class="level3" data-number="4.1.1">
 <h3 data-number="4.1.1" class="anchored" data-anchor-id="figures"><span class="header-section-number">4.1.1</span> Copy and Paste</h3>
-<p><span class="newthought"></span> For the first technique, manually construct a word processing document, such as for a homework assignment. Copy and paste text and graphics output from R into the MS Word or other word processing app document.</p>
-<p><em>Text</em>: All input and output to the R Console, with or without RStudio, is pure text. Select and copy the desired output and paste into MS Word or, for example, an email (no screenshot). Display the text in a <em>mono-spaced font</em>, such as Courier New. First, this lines up the columns of tables, and second, this distinguishes computer output in your writing from words that you write yourself, such as interpretative text.</p>
-<p><em>Visualizations</em>: For RStudio use the <code>Export</code> button at the top of the window pane for <code>Plots</code>. Then select <code>Copy to Clipboard</code> and paste into the app such Word. Generally, re-size the image to better fit on the page, shown in <a href="#fig-image" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>.</p>
+<p><span class="newthought">Copy and paste is the simplest technique.</span> For the first technique, manually construct a word processing document, such as for a homework assignment. Copy and paste text and graphics output from R into the MS Word or other word processing app document.</p>
+<p><em>Text</em>: All input and output to the R Console, with or without RStudio, is pure text. Select and copy the desired output and paste into MS Word or, for example, an email (no screenshot). Display the text in a <em>mono-spaced font</em>, such as Courier New. First, this lines up the columns of tables, and second, this distinguishes computer output in your writing from words that you write yourself, such as interpretive text.</p>
+<p><em>Visualizations</em>: In RStudio, use the <code>Export</code> button at the top of the window pane for <code>Plots</code>, shown in <a href="#fig-image" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>. Then select <code>Copy to Clipboard</code> and paste into the app, such as Word. Generally, re-size the image to better fit on the page.</p>
 <div id="fig-image" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Export an image from RStudio." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-image-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -396,12 +396,12 @@ Figure&nbsp;4.1: Export an image from RStudio.
 </figcaption>
 </figure>
 </div>
-<p>If running R by itself, right-click on each visualization, select <code>Copy</code>.</p>
+<p>If running R by itself, right-click on each visualization and select <code>Copy</code>.</p>
 </section>
 <section id="compile-a-report" class="level3" data-number="4.1.2">
 <h3 data-number="4.1.2" class="anchored" data-anchor-id="compile-a-report"><span class="header-section-number">4.1.2</span> Compile a Report</h3>
-<p><span class="newthought">Save R input instructions in a text file and run as a single unit with output to MS Word.</span> From the <code>File --&gt; New File --&gt; R</code> <code>Script</code> menu sequence create a new file and save. Or, start with the <code>+</code> sign at the top-left corner of the RStudio window to create the new text file. Then enter the R instructions into the text file window pane.</p>
-<p>From the window pane, run the code with the <code>Run</code> button at the top-right of the window-pane for the file, shown in <a href="#fig-TextFileMenu" class="quarto-xref">Figure&nbsp;<span>4.2</span></a>. Or, even better, click on the <code>Compile Report</code> button. Then choose MS Word as the output medium.</p>
+<p><span class="newthought">Save R input instructions in a text file and run as a single unit with output to MS Word.</span> From the <code>File --&gt; New File --&gt; R Script</code> menu sequence, create and save a new file. Or, start with the <code>+</code> sign at the top-left corner of the RStudio window to create the new text file. Then enter the R instructions into the text file window pane.</p>
+<p>From the window pane, run the code with the <code>Run</code> button at the top-right of the window pane for the file, shown in <a href="#fig-TextFileMenu" class="quarto-xref">Figure&nbsp;<span>4.2</span></a>. Or, even better, click on the <code>Compile Report</code> button. Then choose MS Word as the output medium.</p>
 <div id="fig-TextFileMenu" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Compile Report and Run buttons on the toolbar of the RStudio text file window pane." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-TextFileMenu-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -412,22 +412,22 @@ Figure&nbsp;4.2: Compile Report and Run buttons on the toolbar of the RStudio te
 </figcaption>
 </figure>
 </div>
-<p>Your choice: Enter and run individual instructions at the command line one-by-one or save your instructions over time to gradually build a collection to accomplish a variety of analyses. With this strategy, you can reproduce the output of any one analysis or do a simple modification to obtain a related analysis. Either way your data analyses get done.</p>
-<p>The entire R analysis will run and output to Word, including the visualizations. From there, edit the Word document as desired. <a href="https://media.pdx.edu/media/t/1_hfrq2064">Video: Compile Report</a> [4:40]</p>
-<p>The only issue with the Word output is that if used for homework, there are no homework questions. Either copy and paste the questions into the Word doc from R, or the reverse copy sections from the R output into the homework assignment.</p>
+<p>Your choice: Enter and run individual instructions at the command line one by one or save your R instructions over time to gradually build a collection to accomplish a variety of analyses. With this strategy, you can reproduce the output of any one analysis or do a simple modification to obtain a related analysis. Either way, your data analyses get done.</p>
+<p>The entire R analysis will run and output to Word, including the visualizations. From there, edit the Word document as desired. <span class="vid">Video</span>: <a href="https://media.pdx.edu/media/t/1_hfrq2064" target="_blank" rel="noopener noreferrer">Compile Report</a> [4:40]</p>
+<p>The only issue with the Word output is that if used for homework, there are no homework questions. Either paste the questions into the Word document generated from R, or, the reverse, copy sections of the R output into the homework assignment.</p>
 </section>
 <section id="report-from-quarto" class="level3" data-number="4.1.3">
 <h3 data-number="4.1.3" class="anchored" data-anchor-id="report-from-quarto"><span class="header-section-number">4.1.3</span> Report from Quarto</h3>
-<p><span class="newthought"></span> The most flexible technique from which to deliver an analysis straight from R uses what is called markdown to construct the report (such as this document). Follow these <a href="https://quarto.org/docs/get-started/">directions</a>.</p>
-<p>Develop your reports that use R for analytics directly in RStudio using Quarto as a single, integrated report. The output can be HTML for a web page, or .docx for MS Word. R can directly generate web pages and Word documents (plus pdf’s) as standard output using Quarto. To apply to homework assignments, copy and paste the homework questions into an RStudio text file, perhaps just the worked problems part of the homework. Then adjust R code as needed, plus your interpretations.</p>
-<p>Again, a relatively small investment of time to obtain more useful skills for doing data analysis.</p>
+<p><span class="newthought">Quarto provides the most flexible technique.</span> The most flexible technique from which to deliver an analysis straight from R uses what is called markdown to construct the report (such as this document). Follow these <a href="https://quarto.org/docs/get-started/">directions</a>.</p>
+<p>Develop your reports that use R for analytics directly in RStudio using Quarto as a single, integrated report. The output can be HTML for a web page, or .docx for MS Word. R can directly generate web pages and Word documents (plus PDFs) as standard output using Quarto. To apply to homework assignments, copy and paste the homework questions into a Quarto document (<code>File --&gt; New File --&gt; Quarto Document</code>), perhaps just the worked problems part of the homework. Then add the R code and your interpretations.</p>
+<p>Again, a relatively small investment of time yields more useful skills for doing data analysis.</p>
 </section>
 </section>
 <section id="miscellaneous" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="miscellaneous"><span class="header-section-number">4.2</span> Miscellaneous</h2>
 <section id="vig" class="level3" data-number="4.2.1">
 <h3 data-number="4.2.1" class="anchored" data-anchor-id="vig"><span class="header-section-number">4.2.1</span> Get Help</h3>
-<p><span class="newthought">Get Help.</span> <code>lessR</code> contains several documented sets of examples, called vignettes, each of which explains how to do a specified analysis. Access the vignettes with the R function call <code>browseVignettes("lessR")</code>. The output is shown in <a href="#fig-vig" class="quarto-xref">Figure&nbsp;<span>4.3</span></a>, which opens on a web page. Click on an <code>HTML</code> link for a given vignette to view its web page.</p>
+<p><span class="newthought">Get Help.</span> <code>lessR</code> contains several documented sets of examples, called vignettes, each of which explains how to do a specified analysis. Access the vignettes with the R function call <code>browseVignettes("lessR")</code>. The output, shown in <a href="#fig-vig" class="quarto-xref">Figure&nbsp;<span>4.3</span></a>, opens in a web page. Click on an <code>HTML</code> link for a given vignette to view its web page.</p>
 <div id="fig-vig" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Available vignettes for using lessR." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-vig-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -438,29 +438,24 @@ Figure&nbsp;4.3: Available vignettes for using lessR.
 </figcaption>
 </figure>
 </div>
-<p>Alternatively, as previously indicated, access the R manual for a function by entering a <em>?</em> followed by the function name. Access the full <code>lessR</code> <a href="https://cran.r-project.org/web/packages/lessR/refman/lessR.html">manual</a> as a website.</p>
+<p>Alternatively, as previously indicated, access the help file for a function by entering a <em>?</em> followed by the function name. Access the full <code>lessR</code> <a href="https://cran.r-project.org/web/packages/lessR/refman/lessR.html">manual</a> as a website.</p>
 </section>
 <section id="comments" class="level3" data-number="4.2.2">
 <h3 data-number="4.2.2" class="anchored" data-anchor-id="comments"><span class="header-section-number">4.2.2</span> Comments</h3>
-<p><span class="newthought">R recognizes as a comment</span> any information that follows a # sign, either at the start of a new line or any place on an existing line, and write any comment you wish after that # sign that describes what the corresponding R code accomplishes. That helps you understand what you did at a later time.</p>
+<p><span class="newthought">R recognizes as a comment</span> any information that follows a <code>#</code> sign, either at the start of a new line or any place on an existing line. After the <code>#</code>, write any comment that describes what the corresponding R code accomplishes, which helps you understand what you did at a later time.</p>
+<pre><code>X(Salary)  # histogram of Salary</code></pre>
 </section>
 <section id="color-themes" class="level3" data-number="4.2.3">
 <h3 data-number="4.2.3" class="anchored" data-anchor-id="color-themes"><span class="header-section-number">4.2.3</span> Color Themes</h3>
-<p><span class="newthought">Data visualizations can be styled in different ways.</span> The <code>lessR</code> <code>style()</code> function provides many color themes. The default is <code>colors</code>. Other styles include <code>darkred</code> and <code>lightbronze</code>. To change the style for all subsequent visualizations, enter the chosen theme name in quotes.</p>
-<p style="margin-top: 0em;">
-</p><p><code>style("darkred")</code></p>
-<p></p>
+<p><span class="newthought">Data visualizations can be styled in different ways.</span> The <code>lessR</code> <code>style()</code> function provides many color themes. The default is <code>colors</code>. There are 18 themes. Other themes include <code>darkred</code>, <code>lightbronze</code>, <code>gray</code>, and <code>darkgreen</code>. To change the style for all subsequent visualizations, enter the chosen theme name in quotes.</p>
+<p><code>style("darkred")</code></p>
 <p>A call to the style function with a new theme changes many colors at once.</p>
-<p style="margin-top: 0em;">
-</p><p>Individual properties of a visualization can also be customized separately from the entire theme. Two essential parameters for individual customization:</p>
-<p></p>
+<p>Individual properties of a visualization can also be customized separately from the entire theme. Two essential parameters for individual customization:</p>
 <ul>
 <li><code>fill</code> for the interior color of a region such as a bar or a point</li>
-<li><code>color</code> for the color of a line segment, either by itself or as the edge of a region such as a bar or point.</li>
+<li><code>color</code> for the color of a line segment, either by itself or as the edge of a region such as a bar or point</li>
 </ul>
-<p style="margin-top: 0em;">
-</p><p>To see all available theme and individual properties amenable to customization, enter: <code>style(show=TRUE)</code></p>
-<p></p>
+<p>To see all available themes and the individual properties amenable to customization, enter: <code>style(show=TRUE)</code></p>
 <p>Generally, rely upon the default styles, but customize as desired.</p>
 
 

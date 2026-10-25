@@ -35,6 +35,12 @@ h1, h2, h3, h4, h5 {
   color: rgb(47, 84, 150);
 }
 
+/* dark (slate) theme: lighter heading blue, 7.1:1 on the slate background */
+body.quarto-dark h1, body.quarto-dark h2, body.quarto-dark h3,
+body.quarto-dark h4, body.quarto-dark h5 {
+  color: #9ab8ec;
+}
+
 h1 {
   margin-top: 2em;
   font-style: italic;
@@ -92,7 +98,7 @@ span.math.display {
 }
 
 .vid {
-  color: rgb(74,87,165);
+  color: rgb(64,75,142);
   background-color: rgb(236,242,254);
 }
 
@@ -108,4 +114,52 @@ span.math.display {
 .quarto-figure figcaption {
   clear: both;
   margin-top: -0.5em;
+}
+/* ADA (7:1) link color in the light theme; cosmo's default is 5.4:1 */
+body.quarto-light {
+  --bs-link-color: #2050ba;
+  --bs-link-color-rgb: 32, 80, 186;
+  --bs-link-hover-color: #183c8c;
+  --bs-link-hover-color-rgb: 24, 60, 140;
+}
+
+/* ADA (7:1) text in the dark (slate) theme, whose default gray is 3.0:1 */
+body.quarto-dark {
+  --bs-body-color: #dee2e6;
+  --bs-body-color-rgb: 222, 226, 230;
+  color: #dee2e6;
+}
+body.quarto-dark figcaption,
+body.quarto-dark .figure-caption,
+body.quarto-dark #quarto-sidebar a,
+body.quarto-dark .sidebar-item-text {
+  color: #dee2e6;
+}
+body.quarto-dark pre code,
+body.quarto-dark code {
+  color: #dee2e6;
+}
+body.quarto-dark .setoff {
+  background-color: #33383e;
+}
+
+/* ADA (7:1) figure captions and inline code in the light theme */
+body.quarto-light figcaption,
+body.quarto-light .figure-caption {
+  color: #4f5a65;
+}
+body.quarto-light {
+  --bs-code-color: #6a0f9e;
+}
+
+/* ADA (7:1) blockquote text; the theme's muted gray is 4.4:1 (light), 4.9:1 (dark) */
+.quarto-light blockquote, .quarto-dark blockquote,
+blockquote.blockquote {
+  color: var(--bs-body-color);
+}
+body.quarto-dark blockquote p em {
+  color: #9ab8ec;
+}
+body.quarto-dark dfn {
+  color: #f0a3b8;
 }

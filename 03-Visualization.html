@@ -347,7 +347,7 @@ window.Quarto = {
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">Sep 27, 2026 11:39 am</p>
+        <p class="date">Oct 25, 2026 07:49 pm</p>
       </div>
     </div>
     
@@ -447,7 +447,7 @@ window.Quarto = {
 <p>Effectively communicate the results with data visualizations. The type of visualization for counting data values, as with most analyses, depends on the type of variable, categorical or continuous.</p>
 <section id="bar-chart-and-pie-chart" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="bar-chart-and-pie-chart"><span class="header-section-number">3.1</span> Bar Chart and Pie Chart</h2>
-<p><span class="newthought">One of the most encountered data visualizations is the bar chart or its pie chart alternative.</span> Create a bar chart or pie chart from the categories (levels) of a categorical variable with a number associated with each category. A bar chart and pie chart visualize this simple summary table.</p>
+<p><span class="newthought">One of the most commonly encountered data visualizations is the bar chart or its pie chart alternative.</span> Create a bar chart or pie chart from the categories (levels) of a categorical variable with a number associated with each category. A bar chart and pie chart visualize this simple summary table.</p>
 <section id="the-summary-table" class="level3" data-number="3.1.1">
 <h3 data-number="3.1.1" class="anchored" data-anchor-id="the-summary-table"><span class="header-section-number">3.1.1</span> The Summary Table</h3>
 <p>First, the bar chart.</p>
@@ -508,10 +508,10 @@ SALE   15</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The original data values recorded for each unit of analysis or example before any summarization or transformation..</p>
+<p>The original data values recorded for each unit of analysis or example before any summarization or transformation.</p>
 </div>
 </div>
-<p>An example of <a href="02-Data.html#sec-dt">raw data</a> is the employee data table with variables, such as <em>Salary</em> and <em>Gender</em> in <a href="02-Data.html#fig-dataTable" class="quarto-xref">Figure&nbsp;<span>2.1</span></a>. The data values for each employee are the original data values from which the analysis begins. To begin the analysis, <a href="#exm:ReadURL">read</a> these data values into an R data frame, usually named <span class="math inline">\(d\)</span>. Then the bar chart function implicitly computes the summary table of counts.</p>
+<p>An example of <a href="02-Data.html#sec-dt">raw data</a> is the employee data table with variables, such as <em>Salary</em> and <em>Gender</em> in <a href="02-Data.html#fig-dataTable" class="quarto-xref">Figure&nbsp;<span>2.1</span></a>. The data values for each employee are the original data values from which the analysis begins. To begin the analysis, <a href="02-Data.html#read">read</a> these data values into an R data frame, usually named <span class="math inline">\(d\)</span>. Then the bar chart function implicitly computes the summary table of counts.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled" title="Frequency distribution">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -540,7 +540,7 @@ Figure&nbsp;3.1: Instruction to create a bar chart of the counts of each categor
 </figcaption>
 </figure>
 </div>
-<p>A call to a function to create a bar chart necessarily contains the name of the variable with values that are the categories to plot. The names of other variables are <em>not</em> required when counting the values of a single categorical variable. For example, for the categorical variable <em>Gender</em>, count the values of Woman, Man, and Other.</p>
+<p>A call to a function to create a bar chart necessarily contains the name of the variable with values that are the categories to plot. The names of other variables are <em>not</em> required when counting the values of a single categorical variable. For example, for the categorical variable <em>Gender</em>, count the values of M and W.</p>
 <p>With the <code>Chart()</code> function, the name of the categorical variable is the first value passed to the function, and often, as in this example, the <em>only</em> value passed to the function. If the data frame is named <em>d</em>, then you do not need to specify the <code>data</code> parameter.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled" title="Counts for each category">
 <div class="callout-header d-flex align-content-center">
@@ -552,10 +552,10 @@ Figure&nbsp;3.1: Instruction to create a bar chart of the counts of each categor
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>When only the name of one categorical variable name is passed to <code>Chart()</code>, the visualization is of the variable’s distribution, with the height of the bar for each category as the corresponding count of the number of occurrences.</p>
+<p>When only the name of one categorical variable is passed to <code>Chart()</code>, the visualization is of the variable’s distribution, with the height of the bar for each category as the corresponding count of the number of occurrences.</p>
 </div>
 </div>
-<p>To illustrate, return to the <a href="#dt">data</a> in <a href="02-Data.html#fig-dataTable" class="quarto-xref">Figure&nbsp;<span>2.1</span></a>. First, <a href="02-Data.html#location">read</a> the data into R as the <em>d</em> data frame. Given the data, tabulate and display the number of employees in each department, according to the variable named <em>Dept</em>. The values of <em>Dept</em> are in the default data frame (table) named <em>d</em>. The result is the bar chart in <a href="#fig-bc1" class="quarto-xref">Figure&nbsp;<span>3.2</span></a> for the distribution of the values of the categorical variable <em>Dept</em>.</p>
+<p>To illustrate, return to the <a href="02-Data.html#sec-dt">data</a> in <a href="02-Data.html#fig-dataTable" class="quarto-xref">Figure&nbsp;<span>2.1</span></a>. First, <a href="02-Data.html#location">read</a> the data into R as the <em>d</em> data frame. Given the data, tabulate and display the number of employees in each department, according to the variable named <em>Dept</em>. The values of <em>Dept</em> are in the default data frame (table) named <em>d</em>. The result is the bar chart in <a href="#fig-bc1" class="quarto-xref">Figure&nbsp;<span>3.2</span></a> for the distribution of the values of the categorical variable <em>Dept</em>.</p>
 <!--
 [Video]{.vid}: <a href="https://media.pdx.edu/media/t/1_0n0enp69" target="_blank" rel="noopener noreferrer">Chart of Counts</a>, an interactive bar chart, pie chart, and more \[3:11\]
 -->
@@ -565,10 +565,10 @@ Figure&nbsp;3.1: Instruction to create a bar chart of the counts of each categor
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Chart</span>(Dept)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-bc1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<div id="fig-bc1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Bar chart of the number of employees in each department: ACCT 5, ADMN 6, FINC 4, MKTG 6, and SALE 15, each bar labeled with its percentage.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-bc1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="03-Visualization_files/figure-html/fig-bc1-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
+<img src="03-Visualization_files/figure-html/fig-bc1-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%" alt="Bar chart of the number of employees in each department: ACCT 5, ADMN 6, FINC 4, MKTG 6, and SALE 15, each bar labeled with its percentage.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bc1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3.2: The distribution of variable Dept visualized as the bar chart of tabulated counts of employees in each department.
@@ -588,7 +588,7 @@ Figure&nbsp;3.2: The distribution of variable Dept visualized as the bar chart o
 <h4 data-number="3.1.2.2" class="anchored" data-anchor-id="interactive-analysis"><span class="header-section-number">3.1.2.2</span> Interactive Analysis</h4>
 <p>Another way to construct the corresponding bar chart uses the <code>lessR</code> interactive analysis, called by entering <code>interact("Chart")</code> into the R Console. Then you can create a bar chart and explore different forms of the bar chart simply by clicking with your mouse.</p>
 <p><span class="vid">Video</span>: <a href="https://media.pdx.edu/media/t/1_tejddk8e" target="_blank" rel="noopener noreferrer">Create a bar chart interactively</a> [before 4:04 does interactive bar charts on your computer, after 4:04 does bar charts with a cloud account.]</p>
-<p><em>If</em> you do interactive plots in a cloud account and <em>if</em> you save the interactive plot (instead of taking a screenshot), RStudio will save the plot in your cloud <code>home</code> directory (folder). Navigate to this directory by clicking on the <code>Cloud</code> icon in the <code>Files</code> tab in the bottom-right window pane, then click in the corresponding folder that contains the pdf file, as shown in the second half of the video linked above.</p>
+<p><em>If</em> you do interactive plots in a cloud account and <em>if</em> you save the interactive plot (instead of taking a screenshot), RStudio will save the plot in your cloud <code>home</code> directory (folder). Navigate to this directory by clicking on the <code>Cloud</code> icon in the <code>Files</code> tab in the bottom-right window pane, then click on the corresponding folder that contains the PDF file, as shown in the second half of the video linked above.</p>
 </section>
 <section id="statistical-output" class="level4" data-number="3.1.2.3">
 <h4 data-number="3.1.2.3" class="anchored" data-anchor-id="statistical-output"><span class="header-section-number">3.1.2.3</span> Statistical Output</h4>
@@ -606,7 +606,7 @@ Figure&nbsp;3.2: The distribution of variable Dept visualized as the bar chart o
 <section id="bcSummary" class="level3" data-number="3.1.3">
 <h3 data-number="3.1.3" class="anchored" data-anchor-id="bcSummary"><span class="header-section-number">3.1.3</span> Bar Chart from Summary Table</h3>
 <p><span class="newthought">A bar chart visualizes the number associated with each category.</span> In the previous example, the data entered into the analysis consisted of the <a href="02-Data.html#sec-dt">raw data</a>, the original data values collected for each person represented in the data table. The <code>Chart()</code> function then automatically proceeded to tabulate how many times each level of the categorical variable occurred in the data. From this tabulation it constructed the summary table of two columns, pairing each level of the categorical variable with its corresponding computed frequency of occurrence, the count.</p>
-<p>In general, construct a bar chart from <em>any</em> table that lists the pairing of each category with some number, which is then translated into the height of the bar for that category. The summary table need not be a frequency distribution, a count of how many times each value occurred. Indeed, the table of categories and corresponding numbers could be completely nonsensical. To apply in the real world, of course, the table usually provides meaningful information, even if not counts. One example is the height of the starting center for each team in a basketball league. The table would list all the teams in the league, each paired with a number, such as 83, corresponding to 83 inches tall.</p>
+<p>In general, construct a bar chart from <em>any</em> table that lists the pairing of each category with some number, which is then translated into the height of the bar for that category. The summary table need not be a frequency distribution, a count of how many times each value occurred. Indeed, the table of categories and corresponding numbers could be completely nonsensical. In practice, of course, the table provides meaningful information, even if not counts. One example is the height of the starting center for each team in a basketball league. The table would list all the teams in the league, each paired with a number, such as 83, corresponding to 83 inches tall.</p>
 <p>Continuing the previous example of employment in various company departments, suppose the summary table of the counts is already available, but not the raw data, the original data table. Maybe you found a company report that listed the count of employees in each department, and from that table, wish to create the corresponding bar chart.</p>
 <p>If available from another source, enter the summary table directly into a worksheet app, such as Excel. In the following example, locate the already constructed summary table as an Excel file on the web. Then, read the summary table into R for analysis, the values that <code>Chart()</code> implicitly computed in the previous example.</p>
 <div class="cell">
@@ -650,7 +650,7 @@ Figure&nbsp;3.3: Instruction to create a bar chart for the categorical variable 
 <p>If the numerical variable <span class="math inline">\(y\)</span> is explicitly specified without additional information, <code>Chart()</code> identifies the data in summary (pivot) table form instead of the original data values.</p>
 </div>
 </div>
-<p>When the data are a summary table, <code>Chart()</code> directly reads the values of the <span class="math inline">\(y\)</span> variable when specified, here <em>n</em>, instead of computing its values. Note that the <span class="math inline">\(y\)</span> argument must be named with a <code>y=</code> before the corresponding variable name. (That is because it follows in a different order in the function definition, it is listed third instead of second.)</p>
+<p>When the data are a summary table, <code>Chart()</code> directly reads the values of the <span class="math inline">\(y\)</span> variable when specified, here <em>n</em>, instead of computing its values. Naming the <span class="math inline">\(y\)</span> argument with <code>y=</code> before the variable name is optional, because <code>y</code> is the second parameter of <code>Chart()</code>, but the name makes the function call clearer.</p>
 <div id="exm-bcsummary" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.2</strong></span> &nbsp;</p>
 </div>
@@ -669,21 +669,21 @@ Figure&nbsp;3.3: Instruction to create a bar chart for the categorical variable 
 <div class="setoff">
 <pre><code>Chart(Dept, y=n)</code></pre>
 </div>
-<p>This R instruction, a function call, creates the identical bar chart shown in <a href="#fig-bc1" class="quarto-xref">Figure&nbsp;<span>3.2</span></a>. Here, instead of constructing the bar chart from the original measurements and let <code>Chart()</code> implicitly calculate the summary table of departments and counts, <code>Chart()</code> directly accesses the already computed summary table. Include the numerical variable as the second parameter value in the call to <code>Chart()</code>, which indicates to read data from a two-column summary (pivot) table.</p>
+<p>This R instruction, a function call, creates the identical bar chart shown in <a href="#fig-bc1" class="quarto-xref">Figure&nbsp;<span>3.2</span></a>. Here, instead of constructing the bar chart from the original measurements and letting <code>Chart()</code> implicitly calculate the summary table of departments and counts, <code>Chart()</code> directly accesses the already computed summary table. Include the numerical variable as the second parameter value in the call to <code>Chart()</code>, which indicates to read data from a two-column summary (pivot) table.</p>
 </section>
 <section id="more-bar-charts-and-beyond" class="level3" data-number="3.1.4">
 <h3 data-number="3.1.4" class="anchored" data-anchor-id="more-bar-charts-and-beyond"><span class="header-section-number">3.1.4</span> More Bar Charts and Beyond</h3>
 <p><span class="newthought">There is more to know.</span> The above discussion identified three ways to obtain the summary table on which the bar chart is based:</p>
 <ul>
 <li>compute the count for each category from the original data table</li>
-<li>compute a statistic for a numerical variable for each category.</li>
 <li>provide the summary table directly</li>
+<li>compute a statistic for a numerical variable for each category</li>
 </ul>
 <p>The previous illustrations were limited to the first two methods as applied to the counts. An example of the third method is the bar chart of the mean salary for each department computed from the original data. To obtain this bar chart, specify the categorical variable, <span class="math inline">\(x\)</span>, the numerical variable, <span class="math inline">\(y\)</span>, and then specify the statistic to compute with the <a href="#params">parameter</a> <code>stat</code>, such as <code>stat="mean"</code>.</p>
 </section>
 <section id="pc" class="level3" data-number="3.1.5">
 <h3 data-number="3.1.5" class="anchored" data-anchor-id="pc"><span class="header-section-number">3.1.5</span> Pie Chart of Counts</h3>
-<p><span class="newthought">The Chart() function provides multiple alternatives to the bar chart.</span> Data visualized as a bar chart for a single variable can also be represented with a <code>"pie"</code> chart, a <code>"radar"</code> chart, a <code>"bubble"</code> chart, a <code>"treemap"</code>, and an <code>"icicle"</code> chart. Specify the type of chart with the parameter <code>form Jesus</code>, where <code>"bar"</code> is the default choice. Here, we consider the most common alternative to the bar chart, the pie chart.</p>
+<p><span class="newthought">The Chart() function provides multiple alternatives to the bar chart.</span> Data visualized as a bar chart for a single variable can also be represented with a <code>"dot"</code> chart, a <code>"pie"</code> chart, a <code>"radar"</code> chart, a <code>"bubble"</code> chart, a <code>"sunburst"</code> chart, a <code>"treemap"</code>, an <code>"icicle"</code> chart, and a <code>"profile"</code> chart. Specify the type of chart with the parameter <code>form</code>, where <code>"bar"</code> is the default choice. Here, we consider the most common alternative to the bar chart, the pie chart.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled" title="Pie Chart">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -697,9 +697,7 @@ Figure&nbsp;3.3: Instruction to create a bar chart for the categorical variable 
 <p>Relate each level of a categorical variable to the area of a circle (pie) scaled according to the value of an associated numerical variable.</p>
 </div>
 </div>
-<p style="margin-top: 1em; margin-bottom: 1em;">
-</p><p>As with the bar chart, obtain the pie chart of the frequencies of a categorical variable, generically named <span class="math inline">\(x\)</span>. Of course, replace the generic name with the actual variable name for any one analysis. After reading the data, create the ring chart version of the pie chart in <a href="#fig-ring" class="quarto-xref">Figure&nbsp;<span>3.5</span></a> by default.</p>
-<p></p>
+<p>As with the bar chart, obtain the pie chart of the frequencies of a categorical variable, generically named <span class="math inline">\(x\)</span>. Of course, replace the generic name with the actual variable name for any one analysis. After reading the data, create the ring chart version of the pie chart in <a href="#fig-ring" class="quarto-xref">Figure&nbsp;<span>3.5</span></a> by default.</p>
 <div id="fig-pcExplain" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Instruction to generate a pie (ring) chart of the counts of each category for the generically named categorical variable x in the d data frame.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pcExplain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -717,7 +715,7 @@ Figure&nbsp;3.4: Instruction to generate a pie (ring) chart of the counts of eac
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Chart</span>(Dept, <span class="at">form=</span><span class="st">"pie"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="fig-ring" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Ring chart version of a pie chart for variable Dept in the d data frame." data-fig-align="center">
+<div id="fig-ring" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Ring chart version of a pie chart for variable Dept in the d data frame.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ring-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/pc_ring.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%" alt="Ring chart version of a pie chart for variable Dept in the d data frame.">
@@ -727,14 +725,14 @@ Figure&nbsp;3.5: Ring chart version of a pie chart for variable Dept in the d da
 </figcaption>
 </figure>
 </div>
-<p>The doughnut or ring chart is a reasonable alternative to the standard bar chart. The <code>lessR</code> function <code>Chart()</code> also can create the “old-fashioned” pie chart, such as <a href="#fig-hole0" class="quarto-xref">Figure&nbsp;<span>3.6</span></a>. We have seen the summary statistics several times now, so turn off the output to the R Console here with the <code>quiet</code> <a href="#params">parameter</a>. Set the hole size in the doughnut or ring chart with the parameter <code>hole</code>, which specifies the proportion of the pie occupied by the hole.</p>
+<p>The doughnut or ring chart is a reasonable alternative to the standard bar chart. The <code>lessR</code> function <code>Chart()</code> can also create the “old-fashioned” pie chart, such as <a href="#fig-hole0" class="quarto-xref">Figure&nbsp;<span>3.6</span></a>. We have seen the summary statistics several times now, so turn off the output to the R Console here with the <code>quiet</code> <a href="#params">parameter</a>. Set the hole size in the doughnut or ring chart with the parameter <code>hole</code>, which specifies the proportion of the pie occupied by the hole.</p>
 <div id="exm-hole0" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.4</strong></span> &nbsp;</p>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Chart</span>(Dept, <span class="at">hole=</span><span class="dv">0</span>, <span class="at">form=</span><span class="st">"pie"</span>, <span class="at">quiet=</span><span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="fig-hole0" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Standard pie chart of variable Dept in the d data frame." data-fig-align="center">
+<div id="fig-hole0" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Standard pie chart of variable Dept in the d data frame.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-hole0-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/pc_full.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%" alt="Standard pie chart of variable Dept in the d data frame.">
@@ -744,17 +742,18 @@ Figure&nbsp;3.6: Standard pie chart of variable <em>Dept</em> in the <span class
 </figcaption>
 </figure>
 </div>
-<p>The default hole size is 0.65. Set that value to 0 to close the hole.</p>
+<p>The default hole size is 0.62. Set that value to 0 to close the hole.</p>
 </section>
 <section id="other-charts" class="level3" data-number="3.1.6">
 <h3 data-number="3.1.6" class="anchored" data-anchor-id="other-charts"><span class="header-section-number">3.1.6</span> Other Charts</h3>
-<p><code>Chart()</code> can create seven different types of charts. As shown, specify the type of chart with the <code>type</code> parameter.</p>
+<p><code>Chart()</code> can create nine types of charts. As shown, specify the type of chart with the <code>form</code> parameter.</p>
 <ul>
 <li>Bar chart with <code>form="bar"</code>, the default value</li>
 <li>Dot chart with <code>form="dot"</code></li>
 <li>Pie chart with <code>form="pie"</code></li>
 <li>Radar chart with <code>form="radar"</code></li>
 <li>Bubble chart with <code>form="bubble"</code></li>
+<li>Sunburst chart with <code>form="sunburst"</code></li>
 <li>Icicle chart with <code>form="icicle"</code></li>
 <li>Treemap chart with <code>form="treemap"</code></li>
 <li>Profile chart with <code>form="profile"</code></li>
@@ -790,7 +789,7 @@ Figure&nbsp;3.6: Standard pie chart of variable <em>Dept</em> in the <span class
 <p>Group similar data values from a continuous variable together into a bin, then assign a single count to each bin.</p>
 </div>
 </div>
-<p>The <code>lessR</code> function for plotting the distribution of a single continuous variable along the <span class="math inline">\(x\)</span>-axis is <code>X()</code>. One possibility creates the histogram and associated statistics from a continuous variable using <code>lessR</code> by entering <code>interact("Histogram")</code> into the R Console. Or, directly call the <code>lessR</code> function <code>X()</code>. In this example, create the histogram for the generic variable <span class="math inline">\(x\)</span>.</p>
+<p>The <code>lessR</code> function for plotting the distribution of a single continuous variable along the <span class="math inline">\(x\)</span>-axis is <code>X()</code>. One way to create the histogram and associated statistics from a continuous variable using <code>lessR</code> is to enter <code>interact("X")</code> into the R Console. Or, directly call the <code>lessR</code> function <code>X()</code>. In this example, create the histogram for the generic variable <span class="math inline">\(x\)</span>.</p>
 <div id="fig-hsExplain" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Instruction to generate a histogram of the counts for each bin for the generically named continuous variable x in the d data frame.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-hsExplain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -809,10 +808,10 @@ Figure&nbsp;3.7: Instruction to generate a histogram of the counts for each bin 
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">X</span>(Salary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-hs1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<div id="fig-hs1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Histogram of employee annual Salary with the default bin width of 10,000, ranging from about 56,000 to 144,000 and skewed to the right, with most salaries between 50,000 and 90,000.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-hs1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="03-Visualization_files/figure-html/fig-hs1-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:82.0%">
+<img src="03-Visualization_files/figure-html/fig-hs1-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:82.0%" alt="Histogram of employee annual Salary with the default bin width of 10,000, ranging from about 56,000 to 144,000 and skewed to the right, with most salaries between 50,000 and 90,000.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hs1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3.8: Histogram of Salary.
@@ -822,18 +821,18 @@ Figure&nbsp;3.8: Histogram of Salary.
 </div>
 </div>
 <p>We get not only the histogram, but the corresponding frequency distribution from which the histogram is constructed, as well as summary statistics and an outlier analysis. The frequency distribution shows the sequence of bins and how many values fall within each bin.</p>
-<p>Choosing the best size for the bins is not a task that a computer algorithm can solve. Usually better to experiment with different bin sizes. For an <em>undersmoothed</em> histogram, bin width is too small. For an <em>oversmoothed</em> histogram, bin width is too large.</p>
-<p>To control the width of the bins, use the <code>bin_width</code> <a href="#params">parameter</a> as part of the call to the <code>X()</code> function. To adjust bin width interactively, enter <code>interact("Histogram")</code> and click on the <code>Bins</code> section. Here, explicitly set the bin width to 13,000 USD for the histogram of Salary instead of relying upon the default bin width provided by R. The resulting histogram in <a href="#fig-binwidth" class="quarto-xref">Figure&nbsp;<span>3.9</span></a> is smoother than the original in <a href="#fig-hs1" class="quarto-xref">Figure&nbsp;<span>3.8</span></a>. Also, in this example, turn off the Console output with the <code>quiet</code> parameter.</p>
+<p>Choosing the best size for the bins is not a task that a computer algorithm can solve. It is usually better to experiment with different bin sizes. For an <em>undersmoothed</em> histogram, bin width is too small. For an <em>oversmoothed</em> histogram, bin width is too large.</p>
+<p>To control the width of the bins, use the <code>bin_width</code> <a href="#params">parameter</a> as part of the call to the <code>X()</code> function. To adjust bin width interactively, enter <code>interact("X")</code> and click on the <code>Bins</code> section. Here, explicitly set the bin width to 13,000 USD for the histogram of Salary instead of the default bin width of 10,000. The resulting histogram in <a href="#fig-binwidth" class="quarto-xref">Figure&nbsp;<span>3.9</span></a> is smoother than the original in <a href="#fig-hs1" class="quarto-xref">Figure&nbsp;<span>3.8</span></a>. Also, in this example, turn off the Console output with the <code>quiet</code> parameter.</p>
 <div id="exm-binwidth" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.6</strong></span> &nbsp;</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">X</span>(Salary, <span class="at">bin_width=</span><span class="dv">13000</span>, <span class="at">quiet=</span><span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-binwidth" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<div id="fig-binwidth" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Histogram of employee annual Salary with a bin width of 13,000, smoother than the default histogram and skewed to the right.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-binwidth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="03-Visualization_files/figure-html/fig-binwidth-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:82.0%">
+<img src="03-Visualization_files/figure-html/fig-binwidth-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:82.0%" alt="Histogram of employee annual Salary with a bin width of 13,000, smoother than the default histogram and skewed to the right.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-binwidth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3.9: Histogram of Salaries with a specified bin width of 13000.
@@ -876,17 +875,17 @@ Figure&nbsp;3.9: Histogram of Salaries with a specified bin width of 13000.
 <p>A preset value of a parameter that is invoked unless explicitly changed when invoking the function.</p>
 </div>
 </div>
-<p>Each function consists of several or even many different parameter values set at default values. For example, the <code>Chart()</code> and <code>X()</code> parameter <code>fill</code> sets the color that fills the bars. By default, <code>Chart()</code> displays each bar in a different color, but the bars can also be set at the same color. To change the color of all the bars to a blue shade, in <a href="#fig-bcblue" class="quarto-xref">Figure&nbsp;<span>3.10</span></a> set the <code>fill</code> parameter to <code>"steelblue"</code>, one of many R-defined colors.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Again, set the parameter <code>quiet</code> to <code>TRUE</code> to suppress the statistical output.</p>
+<p>Each function has several or even many parameters, each set to a default value. For example, the <code>Chart()</code> and <code>X()</code> parameter <code>fill</code> sets the color that fills the bars. By default, <code>Chart()</code> displays each bar in a different color, but the bars can also be set at the same color. To change the color of all the bars to a blue shade, in <a href="#fig-bcblue" class="quarto-xref">Figure&nbsp;<span>3.10</span></a> set the <code>fill</code> parameter to <code>"steelblue"</code>, one of many R-defined colors.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Again, set the parameter <code>quiet</code> to <code>TRUE</code> to suppress the statistical output.</p>
 <div id="exm-bcblue" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.7</strong></span> &nbsp;</p>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Chart</span>(Dept, <span class="at">fill=</span><span class="st">"steelblue"</span>, <span class="at">quiet=</span><span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-bcblue" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<div id="fig-bcblue" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Bar chart of the number of employees in each department with all bars filled steelblue: ACCT 5, ADMN 6, FINC 4, MKTG 6, and SALE 15.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-bcblue-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="03-Visualization_files/figure-html/fig-bcblue-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:82.0%">
+<img src="03-Visualization_files/figure-html/fig-bcblue-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:82.0%" alt="Bar chart of the number of employees in each department with all bars filled steelblue: ACCT 5, ADMN 6, FINC 4, MKTG 6, and SALE 15.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bcblue-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3.10: Bar chart with bars filled a shade of blue.
@@ -895,10 +894,10 @@ Figure&nbsp;3.10: Bar chart with bars filled a shade of blue.
 </div>
 </div>
 </div>
-<p>Explore these parameter values and their effect on the resulting visualization interactively with the <code>lessR</code> function <code>interact()</code>. To use, provide the name of the visualization contained in quotes, such as <code>interact("Chart")</code> or <code>interact("Histogram")</code>.</p>
+<p>Explore these parameter values and their effect on the resulting visualization interactively with the <code>lessR</code> function <code>interact()</code>. To use, provide the name of the visualization contained in quotes, such as <code>interact("Chart")</code> or <code>interact("X")</code>.</p>
 <p><span class="vid">Video</span>: <a href="https://media.pdx.edu/media/t/1_qs5y0tev" target="_blank" rel="noopener noreferrer">Examine the code created for <code>Chart()</code></a> from the interactive session. [3:26]</p>
-<p>Parameter values, the arguments of a function, can be numeric or a character string, such as a word or a letter. As is true of all computer analysis systems, such as Excel and R, if a parameter value is a character string, enclose its value in quotes. For example, <code>"steelblue"</code>. Specify numbers without quotes, such as 1300 in the previous example of setting the bin width of a histogram.</p>
-<p>Also, as is true of Excel and other analysis systems, such as R, the general format for setting a parameter value <em>within</em> the call to a function follows in <a href="#fig-parameters" class="quarto-xref">Figure&nbsp;<span>3.11</span></a>. The three dots, <code>...</code>, in the figure indicate other stuff that is part of the function call, such as a variable name.</p>
+<p>Parameter values, the arguments of a function, can be numeric or a character string, such as a word or a letter. As is true of all computer analysis systems, such as Excel and R, if a parameter value is a character string, enclose its value in quotes. For example, <code>"steelblue"</code>. Specify numbers without quotes, such as 13000 in the previous example of setting the bin width of a histogram.</p>
+<p>As is true of Excel, R, and other analysis systems, the general format for setting a parameter value <em>within</em> the call to a function follows in <a href="#fig-parameters" class="quarto-xref">Figure&nbsp;<span>3.11</span></a>. The three dots, <code>...</code>, in the figure indicate other stuff that is part of the function call, such as a variable name.</p>
 <div id="fig-parameters" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A parameter and its value in a function call.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-parameters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -910,27 +909,27 @@ Figure&nbsp;3.11: A parameter and its value in a function call.
 </figure>
 </div>
 <p>In the <code>Chart()</code> example above, <code>fill</code> names the parameter. The value of <code>"steelblue"</code> is the specific value set for that parameter. Explicitly setting that parameter value overrides the default value of <code>Chart()</code>, which assigns a different color for each bar.</p>
-<p>Parameters control many aspects of how a function processes data, far more than just color. You can rely on the default parameter values, or add more pairs of parameter names and values, as there are parameters to add. Customize the resulting bar chart, or rely on the default values that <code>lessR</code> provides without customization. Every R function has a help file that lists its parameters. To see all the possible uses of the function, display its help file. To view its contents, enter a question mark, ?, followed by the function name.</p>
-<p>As another example, there is a <em>data</em> parameter for <code>lessR</code> analysis functions, such as <code>Chart()</code> that specifies the name of the data table that contains the variable(s) to analyze. These functions default to the data table name <em>d</em>, so no need to specify the parameter if referring to the default name.</p>
+<p>Parameters control many aspects of how a function processes data, far more than just color. You can rely on the default parameter values, or add more pairs of parameter names and values. Customize the resulting bar chart, or rely on the default values that <code>lessR</code> provides without customization. Every R function has a help file that lists its parameters. To see all the possible uses of the function, display its help file. To view its contents, enter a question mark, ?, followed by the function name.</p>
 <pre><code>?Chart</code></pre>
 <p>Toward the beginning of the help file, find a list of all the parameters, their default values, and an explanation of each.</p>
+<p>As another example, there is a <em>data</em> parameter for <code>lessR</code> analysis functions, such as <code>Chart()</code>, that specifies the name of the data table that contains the variable(s) to analyze. These functions default to the data table name <em>d</em>, so no need to specify the parameter if referring to the default name.</p>
 </section>
 <section id="summary" class="level2" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="summary"><span class="header-section-number">3.4</span> Summary</h2>
-<p><span class="newthought">To use R to do a data analysis requires at least three separate R functions.</span> Run R either on your <a href="01-Intro.html#start">computer</a> or in the <a href="http://web.pdx.edu/~gerbing/R/RStudioCloud.pdf" target="_blank" rel="noopener">cloud</a>.</p>
+<p><span class="newthought">To use R to do a data analysis requires at least three R function calls.</span> Run R either on your <a href="01-Intro.html#start">computer</a> or in the <a href="http://web.pdx.edu/~gerbing/R/RStudioCloud.pdf" target="_blank" rel="noopener">cloud</a>.</p>
 <ol type="1">
 <li>Retrieve the <code>lessR</code> functions from your R <a href="01-Intro.html#lessR">library</a> <code>library("lessR")</code></li>
 <li>Read the data from a file into R:<br>
 <code>d &lt;- Read("")</code> to <a href="02-Data.html#browse">browse</a> for the file,<br>
 or,<br>
 <code>d &lt;- Read("path name" or "web address")</code> to specify the <a href="02-Data.html#location">location</a> of the file</li>
-<li>Analyze the data values for a specific variable, generically named <em>x</em>. Begin with the <code>lessR</code> function calls that count the data values that have occurred for variable <em>x</em>: <code>X(x)</code> for a continuous variable, or <code>Chart(x)</code> for a categorical variable (and, not covered here, but XY(x, y) for the relationship of two continuous variables, with the default scatterplot).</li>
+<li>Analyze the data values for a specific variable, generically named <em>x</em>. Begin with the <code>lessR</code> function calls that count the data values of variable <em>x</em>: <code>X(x)</code> for a continuous variable, or <code>Chart(x)</code> for a categorical variable (and, not covered here, <code>XY(x, y)</code> for the relationship of two continuous variables, with the default scatterplot).</li>
 </ol>
 <p>The above steps can also be done interactively using the <code>lessR</code> function <code>interact()</code>. Specifically, to interactively create a bar chart, enter at the command line:</p>
 <pre><code>interact("Chart")</code></pre>
 <p>To interactively create a histogram, enter at the command line:</p>
-<pre><code>interact("Histogram")</code></pre>
-<p>Beyond <code>lessR</code>, find many, many analysis functions in base R as originally downloaded. Find even more functions in contributed packages, such as <code>lessR</code>. <!-- <hr style="width: 30em; margin-top: 1.5em;" /> --></p>
+<pre><code>interact("X")</code></pre>
+<p>Beyond <code>lessR</code>, find many, many analysis functions in base R as originally downloaded. Find even more functions in the thousands of contributed packages, such as <code>lessR</code>. <!-- <hr style="width: 30em; margin-top: 1.5em;" /> --></p>
 
 
 </section>
