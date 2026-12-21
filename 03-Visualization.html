@@ -75,16 +75,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8b33b57c3164223db09f65b4cf2208c6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-373822da58dedfbbb7409d6ef0b70f14.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -112,203 +107,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="site_libs/plotly-binding-4.12.1/plotly.js"></script>
+<script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
+<script src="site_libs/jquery-3.5.1/jquery.min.js"></script>
+<link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
-
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reading.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
-    const toggleBodyColorMode = (bsSheetEl) => {
-      const mode = bsSheetEl.getAttribute("data-mode");
-      const bodyEl = window.document.querySelector("body");
-      if (mode === "dark") {
-        bodyEl.classList.add("quarto-dark");
-        bodyEl.classList.remove("quarto-light");
-      } else {
-        bodyEl.classList.add("quarto-light");
-        bodyEl.classList.remove("quarto-dark");
-      }
-    }
-    const toggleBodyColorPrimary = () => {
-      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
-      if (bsSheetEl) {
-        toggleBodyColorMode(bsSheetEl);
-      }
-    }
-    const setColorSchemeToggle = (alternate) => {
-      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
-      for (let i=0; i < toggles.length; i++) {
-        const toggle = toggles[i];
-        if (toggle) {
-          if (alternate) {
-            toggle.classList.add("alternate");
-          } else {
-            toggle.classList.remove("alternate");
-          }
-        }
-      }
-    };
-    const toggleColorMode = (alternate) => {
-      // Switch the stylesheets
-      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
-      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
-      manageTransitions('#quarto-margin-sidebar .nav-link', false);
-      if (alternate) {
-        // note: dark is layered on light, we don't disable primary!
-        enableStylesheet(alternateStylesheets);
-        for (const sheetNode of alternateStylesheets) {
-          if (sheetNode.id === "quarto-bootstrap") {
-            toggleBodyColorMode(sheetNode);
-          }
-        }
-      } else {
-        disableStylesheet(alternateStylesheets);
-        enableStylesheet(primaryStylesheets)
-        toggleBodyColorPrimary();
-      }
-      manageTransitions('#quarto-margin-sidebar .nav-link', true);
-      // Switch the toggles
-      setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
-      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
-        manageTransitions("body", false);
-        window.scrollTo(0, 1);
-        setTimeout(() => {
-          window.scrollTo(0, 0);
-          manageTransitions("body", true);
-        }, 40);
-      }
-    }
-    const disableStylesheet = (stylesheets) => {
-      for (let i=0; i < stylesheets.length; i++) {
-        const stylesheet = stylesheets[i];
-        stylesheet.rel = 'disabled-stylesheet';
-      }
-    }
-    const enableStylesheet = (stylesheets) => {
-      for (let i=0; i < stylesheets.length; i++) {
-        const stylesheet = stylesheets[i];
-        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
-          stylesheet.rel = 'stylesheet';
-        }
-      }
-    }
-    const manageTransitions = (selector, allowTransitions) => {
-      const els = window.document.querySelectorAll(selector);
-      for (let i=0; i < els.length; i++) {
-        const el = els[i];
-        if (allowTransitions) {
-          el.classList.remove('notransition');
-        } else {
-          el.classList.add('notransition');
-        }
-      }
-    }
-    const isFileUrl = () => {
-      return window.location.protocol === 'file:';
-    }
-    const hasAlternateSentinel = () => {
-      let styleSentinel = getColorSchemeSentinel();
-      if (styleSentinel !== null) {
-        return styleSentinel === "alternate";
-      } else {
-        return false;
-      }
-    }
-    const setStyleSentinel = (alternate) => {
-      const value = alternate ? "alternate" : "default";
-      if (!isFileUrl()) {
-        window.localStorage.setItem("quarto-color-scheme", value);
-      } else {
-        localAlternateSentinel = value;
-      }
-    }
-    const getColorSchemeSentinel = () => {
-      if (!isFileUrl()) {
-        const storageValue = window.localStorage.getItem("quarto-color-scheme");
-        return storageValue != null ? storageValue : localAlternateSentinel;
-      } else {
-        return localAlternateSentinel;
-      }
-    }
-    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
-      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
-      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
-      let newTheme = '';
-      if(authorPrefersDark) {
-        newTheme = isAlternate ? baseTheme : alternateTheme;
-      } else {
-        newTheme = isAlternate ? alternateTheme : baseTheme;
-      }
-      const changeGiscusTheme = () => {
-        // From: https://github.com/giscus/giscus/issues/336
-        const sendMessage = (message) => {
-          const iframe = document.querySelector('iframe.giscus-frame');
-          if (!iframe) return;
-          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
-        }
-        sendMessage({
-          setConfig: {
-            theme: newTheme
-          }
-        });
-      }
-      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
-      if (isGiscussLoaded) {
-        changeGiscusTheme();
-      }
-    };
-    const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
-      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
-      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
-    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
-    // Dark / light mode switch
-    window.quartoToggleColorScheme = () => {
-      // Read the current dark / light value
-      let toAlternate = !hasAlternateSentinel();
-      toggleColorMode(toAlternate);
-      setStyleSentinel(toAlternate);
-      toggleGiscusIfUsed(toAlternate, darkModeDefault);
-      window.dispatchEvent(new Event('resize'));
-    };
-    // Switch to dark mode if need be
-    if (hasAlternateSentinel()) {
-      toggleColorMode(true);
-    } else {
-      toggleColorMode(false);
-    }
-  </script>
+<body class="nav-sidebar floating slimcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
@@ -318,8 +131,8 @@ window.Quarto = {
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-Visualization.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Visualize</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-        </a>
+        <div class="flex-grow-1" aria-hidden="true" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </div>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
@@ -327,7 +140,7 @@ window.Quarto = {
   </nav>
 </header>
 <!-- content -->
-<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+<header id="title-block-header" class="quarto-title-block default toc-left page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title"><span id="sec-count" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Visualize</span></span></h1>
@@ -347,7 +160,7 @@ window.Quarto = {
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">Oct 25, 2026 07:49 pm</p>
+        <p class="date">Dec 21, 2026 09:59 am</p>
       </div>
     </div>
     
@@ -361,9 +174,6 @@ window.Quarto = {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Introduction to Data Analysis</a> 
-        <div class="sidebar-tools-main">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
-</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -405,24 +215,31 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./05-Cloud.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">R in the Cloud</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">References</span></a>
   </div>
 </li>
     </ul>
     </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
   <li><a href="#bar-chart-and-pie-chart" id="toc-bar-chart-and-pie-chart" class="nav-link active" data-scroll-target="#bar-chart-and-pie-chart"><span class="header-section-number">3.1</span> Bar Chart and Pie Chart</a>
-  <ul class="collapse">
+  <ul>
   <li><a href="#the-summary-table" id="toc-the-summary-table" class="nav-link" data-scroll-target="#the-summary-table"><span class="header-section-number">3.1.1</span> The Summary Table</a></li>
-  <li><a href="#bcMeas" id="toc-bcMeas" class="nav-link" data-scroll-target="#bcMeas"><span class="header-section-number">3.1.2</span> Bar Chart of Counts</a></li>
+  <li><a href="#bcMeas" id="toc-bcMeas" class="nav-link" data-scroll-target="#bcMeas"><span class="header-section-number">3.1.2</span> Bar Chart of Counts</a>
+  <ul class="collapse">
+  <li><a href="#from-the-r-console" id="toc-from-the-r-console" class="nav-link" data-scroll-target="#from-the-r-console"><span class="header-section-number">3.1.2.1</span> From the R Console</a></li>
+  <li><a href="#interactive-analysis" id="toc-interactive-analysis" class="nav-link" data-scroll-target="#interactive-analysis"><span class="header-section-number">3.1.2.2</span> Interactive Analysis</a></li>
+  <li><a href="#statistical-output" id="toc-statistical-output" class="nav-link" data-scroll-target="#statistical-output"><span class="header-section-number">3.1.2.3</span> Statistical Output</a></li>
+  </ul></li>
   <li><a href="#bcSummary" id="toc-bcSummary" class="nav-link" data-scroll-target="#bcSummary"><span class="header-section-number">3.1.3</span> Bar Chart from Summary Table</a></li>
   <li><a href="#more-bar-charts-and-beyond" id="toc-more-bar-charts-and-beyond" class="nav-link" data-scroll-target="#more-bar-charts-and-beyond"><span class="header-section-number">3.1.4</span> More Bar Charts and Beyond</a></li>
   <li><a href="#pc" id="toc-pc" class="nav-link" data-scroll-target="#pc"><span class="header-section-number">3.1.5</span> Pie Chart of Counts</a></li>
@@ -433,10 +250,13 @@ window.Quarto = {
   <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">3.4</span> Summary</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content">
-
+<main class="content quarto-banner-title-block page-columns page-full" id="quarto-document-content">
 
 
 
@@ -446,15 +266,15 @@ window.Quarto = {
 <p>All data analysis in R follows from the names of the relevant variables as stored within the relevant data table. In the function call for a data analysis, include the variable name, such as <em>Salary</em>, a continuous variable, or <em>Gender</em>, a categorical variable. The <code>lessR</code> <code>Read()</code> function lists the variable names as part of its output. Each analysis is of one or more variables, <em>not</em> the entire data table. Distinguish between the name of the data table, and the name of the variable(s) that exist within the data table.</p>
 <p>Effectively communicate the results with data visualizations. The type of visualization for counting data values, as with most analyses, depends on the type of variable, categorical or continuous.</p>
 <section id="bar-chart-and-pie-chart" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="bar-chart-and-pie-chart"><span class="header-section-number">3.1</span> Bar Chart and Pie Chart</h2>
+<h2 data-number="3.1"><span class="header-section-number">3.1</span> Bar Chart and Pie Chart</h2>
 <p><span class="newthought">One of the most commonly encountered data visualizations is the bar chart or its pie chart alternative.</span> Create a bar chart or pie chart from the categories (levels) of a categorical variable with a number associated with each category. A bar chart and pie chart visualize this simple summary table.</p>
 <section id="the-summary-table" class="level3" data-number="3.1.1">
-<h3 data-number="3.1.1" class="anchored" data-anchor-id="the-summary-table"><span class="header-section-number">3.1.1</span> The Summary Table</h3>
+<h3 data-number="3.1.1"><span class="header-section-number">3.1.1</span> The Summary Table</h3>
 <p>First, the bar chart.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Bar chart">
+<div class="callout callout-style-default callout-note callout-titled" title="Bar chart">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
+<i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Note</span>Bar chart
@@ -473,10 +293,10 @@ FINC    4
 MKTG    6
 SALE   15</code></pre>
 <p>From this table, construct the bars on the bar chart. The height of each bar is proportional to the number associated with the corresponding level.</p>
-<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Data for a bar or pie chart">
+<div class="callout callout-style-default callout-tip callout-titled" title="Data for a bar or pie chart">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
+<i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Tip</span>Data for a bar or pie chart
@@ -496,12 +316,12 @@ SALE   15</code></pre>
 <p>The <code>lessR</code> chart function, <code>Chart()</code>, provides both the bar chart by default and the summary table from which the bar chart is constructed. The function applies to each of the three logical possibilities for obtaining the summary table from which the bar chart is constructed.</p>
 </section>
 <section id="bcMeas" class="level3" data-number="3.1.2">
-<h3 data-number="3.1.2" class="anchored" data-anchor-id="bcMeas"><span class="header-section-number">3.1.2</span> Bar Chart of Counts</h3>
+<h3 data-number="3.1.2"><span class="header-section-number">3.1.2</span> Bar Chart of Counts</h3>
 <p><span class="newthought">One possibility creates the bar chart from the original data table.</span> Data analysis ultimately begins with the data values obtained for each unit in the analysis, such as each person or each company. To plot a bar chart, first <a href="02-Data.html#read">read</a> the data table from a computer file into the R data frame named <em>d</em>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Raw data">
+<div class="callout callout-style-default callout-note callout-titled" title="Raw data">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
+<i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Note</span>Raw data
@@ -511,11 +331,11 @@ SALE   15</code></pre>
 <p>The original data values recorded for each unit of analysis or example before any summarization or transformation.</p>
 </div>
 </div>
-<p>An example of <a href="02-Data.html#sec-dt">raw data</a> is the employee data table with variables, such as <em>Salary</em> and <em>Gender</em> in <a href="02-Data.html#fig-dataTable" class="quarto-xref">Figure&nbsp;<span>2.1</span></a>. The data values for each employee are the original data values from which the analysis begins. To begin the analysis, <a href="02-Data.html#read">read</a> these data values into an R data frame, usually named <span class="math inline">\(d\)</span>. Then the bar chart function implicitly computes the summary table of counts.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Frequency distribution">
+<p>An example of <a href="02-Data.html#sec-dt">raw data</a> is the employee data table with variables, such as <em>Salary</em> and <em>Gender</em> in <a href="02-Data.html#fig-dataTable" class="quarto-xref">Figure&nbsp;<span>2.1</span></a>. The data values for each employee are the original data values from which the analysis begins. To begin the analysis, <a href="02-Data.html#read">read</a> these data values into an R data frame, usually named <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>. Then the bar chart function implicitly computes the summary table of counts.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Frequency distribution">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
+<i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Note</span>Frequency distribution
@@ -527,25 +347,25 @@ SALE   15</code></pre>
 </div>
 <p>The frequency distribution serves as the summary table from which the bar chart of counts is constructed.</p>
 <section id="from-the-r-console" class="level4" data-number="3.1.2.1">
-<h4 data-number="3.1.2.1" class="anchored" data-anchor-id="from-the-r-console"><span class="header-section-number">3.1.2.1</span> From the R Console</h4>
-<p>Consider a data frame containing the raw data, with a categorical variable that is the argument to parameter <span class="math inline">\(x\)</span>. For a specific analysis, <span class="math inline">\(x\)</span> is set to a specific name, such as <em>Gender</em> or <em>Dept</em>.</p>
-<p>Enter the function call to create a bar chart directly into the R Console. The instruction in <a href="#fig-bcExplain" class="quarto-xref">Figure&nbsp;<span>3.1</span></a> creates a bar chart of the count of each category for a categorical variable named <span class="math inline">\(x\)</span>, and the table of counts (frequencies).</p>
-<div id="fig-bcExplain" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Instruction to create a bar chart of the counts of each category for the generically named categorical variable x in the default d data frame.">
+<h4 data-number="3.1.2.1"><span class="header-section-number">3.1.2.1</span> From the R Console</h4>
+<p>Consider a data frame containing the raw data, with a categorical variable that is the argument to parameter <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>. For a specific analysis, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> is set to a specific name, such as <em>Gender</em> or <em>Dept</em>.</p>
+<p>Enter the function call to create a bar chart directly into the R Console. The instruction in <a href="#fig-bcExplain" class="quarto-xref">Figure&nbsp;<span>3.1</span></a> creates a bar chart of the count of each category for a categorical variable named <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, and the table of counts (frequencies).</p>
+<div id="fig-bcExplain" class="quarto-float quarto-figure quarto-figure-center" alt="Instruction to create a bar chart of the counts of each category for the generically named categorical variable x in the default d data frame.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-bcExplain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/bcExplain.png" class="img-fluid figure-img" style="width:40.0%" alt="Instruction to create a bar chart of the counts of each category for the generically named categorical variable x in the default d data frame.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bcExplain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.1: Instruction to create a bar chart of the counts of each category for the generically named categorical variable <span class="math inline">\(x\)</span> in the default <span class="math inline">\(d\)</span> data frame.
+Figure&nbsp;3.1: Instruction to create a bar chart of the counts of each category for the generically named categorical variable <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> in the default <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> data frame.
 </figcaption>
 </figure>
 </div>
 <p>A call to a function to create a bar chart necessarily contains the name of the variable with values that are the categories to plot. The names of other variables are <em>not</em> required when counting the values of a single categorical variable. For example, for the categorical variable <em>Gender</em>, count the values of M and W.</p>
 <p>With the <code>Chart()</code> function, the name of the categorical variable is the first value passed to the function, and often, as in this example, the <em>only</em> value passed to the function. If the data frame is named <em>d</em>, then you do not need to specify the <code>data</code> parameter.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Counts for each category">
+<div class="callout callout-style-default callout-note callout-titled" title="Counts for each category">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
+<i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Note</span>Counts for each category
@@ -563,9 +383,9 @@ Figure&nbsp;3.1: Instruction to create a bar chart of the counts of each categor
 <p><span class="theorem-title"><strong>Example 3.1</strong></span> &nbsp;</p>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Chart</span>(Dept)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu">Chart</span>(Dept)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-bc1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Bar chart of the number of employees in each department: ACCT 5, ADMN 6, FINC 4, MKTG 6, and SALE 15, each bar labeled with its percentage.">
+<div id="fig-bc1" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center" alt="Bar chart of the number of employees in each department: ACCT 5, ADMN 6, FINC 4, MKTG 6, and SALE 15, each bar labeled with its percentage.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-bc1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-Visualization_files/figure-html/fig-bc1-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%" alt="Bar chart of the number of employees in each department: ACCT 5, ADMN 6, FINC 4, MKTG 6, and SALE 15, each bar labeled with its percentage.">
@@ -585,13 +405,13 @@ Figure&nbsp;3.2: The distribution of variable Dept visualized as the bar chart o
 <p>The <code>Chart()</code> function provides a default color theme and labels each bar with the percentage of values for its corresponding category.</p>
 </section>
 <section id="interactive-analysis" class="level4" data-number="3.1.2.2">
-<h4 data-number="3.1.2.2" class="anchored" data-anchor-id="interactive-analysis"><span class="header-section-number">3.1.2.2</span> Interactive Analysis</h4>
+<h4 data-number="3.1.2.2"><span class="header-section-number">3.1.2.2</span> Interactive Analysis</h4>
 <p>Another way to construct the corresponding bar chart uses the <code>lessR</code> interactive analysis, called by entering <code>interact("Chart")</code> into the R Console. Then you can create a bar chart and explore different forms of the bar chart simply by clicking with your mouse.</p>
 <p><span class="vid">Video</span>: <a href="https://media.pdx.edu/media/t/1_tejddk8e" target="_blank" rel="noopener noreferrer">Create a bar chart interactively</a> [before 4:04 does interactive bar charts on your computer, after 4:04 does bar charts with a cloud account.]</p>
 <p><em>If</em> you do interactive plots in a cloud account and <em>if</em> you save the interactive plot (instead of taking a screenshot), RStudio will save the plot in your cloud <code>home</code> directory (folder). Navigate to this directory by clicking on the <code>Cloud</code> icon in the <code>Files</code> tab in the bottom-right window pane, then click on the corresponding folder that contains the PDF file, as shown in the second half of the video linked above.</p>
 </section>
 <section id="statistical-output" class="level4" data-number="3.1.2.3">
-<h4 data-number="3.1.2.3" class="anchored" data-anchor-id="statistical-output"><span class="header-section-number">3.1.2.3</span> Statistical Output</h4>
+<h4 data-number="3.1.2.3"><span class="header-section-number">3.1.2.3</span> Statistical Output</h4>
 <p>The <code>Chart()</code> function provides the tabular form of the frequency distribution, an example of a pivot table, as part of its text output to the R Console. The output from the previous examples is shown below. The counts appear in the row labeled Frequencies, with the categories in the previous row.</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
@@ -604,17 +424,17 @@ Figure&nbsp;3.2: The distribution of variable Dept visualized as the bar chart o
 </section>
 </section>
 <section id="bcSummary" class="level3" data-number="3.1.3">
-<h3 data-number="3.1.3" class="anchored" data-anchor-id="bcSummary"><span class="header-section-number">3.1.3</span> Bar Chart from Summary Table</h3>
+<h3 data-number="3.1.3"><span class="header-section-number">3.1.3</span> Bar Chart from Summary Table</h3>
 <p><span class="newthought">A bar chart visualizes the number associated with each category.</span> In the previous example, the data entered into the analysis consisted of the <a href="02-Data.html#sec-dt">raw data</a>, the original data values collected for each person represented in the data table. The <code>Chart()</code> function then automatically proceeded to tabulate how many times each level of the categorical variable occurred in the data. From this tabulation it constructed the summary table of two columns, pairing each level of the categorical variable with its corresponding computed frequency of occurrence, the count.</p>
 <p>In general, construct a bar chart from <em>any</em> table that lists the pairing of each category with some number, which is then translated into the height of the bar for that category. The summary table need not be a frequency distribution, a count of how many times each value occurred. Indeed, the table of categories and corresponding numbers could be completely nonsensical. In practice, of course, the table provides meaningful information, even if not counts. One example is the height of the starting center for each team in a basketball league. The table would list all the teams in the league, each paired with a number, such as 83, corresponding to 83 inches tall.</p>
 <p>Continuing the previous example of employment in various company departments, suppose the summary table of the counts is already available, but not the raw data, the original data table. Maybe you found a company report that listed the count of employees in each department, and from that table, wish to create the corresponding bar chart.</p>
 <p>If available from another source, enter the summary table directly into a worksheet app, such as Excel. In the following example, locate the already constructed summary table as an Excel file on the web. Then, read the summary table into R for analysis, the values that <code>Chart()</code> implicitly computed in the previous example.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">Read</span>(<span class="st">"http://web.pdx.edu/~gerbing/data/DeptCount.xlsx"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1">d <span class="ot">&lt;-</span> <span class="fu">Read</span>(<span class="st">"https://dgerbing.github.io/data/DeptCount.xlsx"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>After reading the summary data into the R data frame <em>d</em>, display the contents of the resulting small data frame (table).</p>
+<p>After reading the summary data into the R data frame <em>d</em> as the form of data for the analysis, display the contents of the resulting small data frame (table).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>d</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1">d</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Dept  n
 1 ACCT  5
@@ -625,32 +445,32 @@ Figure&nbsp;3.2: The distribution of variable Dept visualized as the bar chart o
 </div>
 </div>
 <p>This summary (pivot) table contains the two variables relevant to the analysis, the categorical variable <em>Dept</em>, and numerical variable <em>n</em>. The summary table contains only one row for each value (category) of Dept. The values of the numerical variable specify the scaled height of the bar for the corresponding category.</p>
-<p>The analysis of this summary table is the analysis of two variables. To create the bar chart from the summary table, specify the categorical variable as before, and then additionally specify the numerical variable that maps to each bar’s height. For a categorical variable named <span class="math inline">\(x\)</span>, and a numerical variable named <span class="math inline">\(y\)</span>, the following is the general form of the call to <code>Chart()</code> in <a href="#fig-bcXYExplain" class="quarto-xref">Figure&nbsp;<span>3.3</span></a> that reads data from a summary table.</p>
-<div id="fig-bcXYExplain" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Instruction to create a bar chart for the categorical variable x given the numerical value of variable y for each category, both variables in the d data frame, here a summary table.">
+<p>The analysis of this summary table is the analysis of two variables. To create the bar chart from the summary table, specify the categorical variable as before, and then additionally specify the numerical variable that maps to each bar’s height. For a categorical variable named <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, and a numerical variable named <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>, the following is the general form of the call to <code>Chart()</code> in <a href="#fig-bcXYExplain" class="quarto-xref">Figure&nbsp;<span>3.3</span></a> that reads data from a summary table.</p>
+<div id="fig-bcXYExplain" class="quarto-float quarto-figure quarto-figure-center" alt="Instruction to create a bar chart for the categorical variable x given the numerical value of variable y for each category, both variables in the d data frame, here a summary table.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-bcXYExplain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/bcXYExplain.png" class="img-fluid figure-img" style="width:40.0%" alt="Instruction to create a bar chart for the categorical variable x given the numerical value of variable y for each category, both variables in the d data frame, here a summary table.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bcXYExplain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.3: Instruction to create a bar chart for the categorical variable <span class="math inline">\(x\)</span> given the numerical value of variable <span class="math inline">\(y\)</span> for each category, both variables in the <span class="math inline">\(d\)</span> data frame, here a summary table.
+Figure&nbsp;3.3: Instruction to create a bar chart for the categorical variable <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> given the numerical value of variable <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> for each category, both variables in the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> data frame, here a summary table.
 </figcaption>
 </figure>
 </div>
-<p>For this example, the categorical <span class="math inline">\(x\)</span> variable is named <em>Dept</em>, and the numerical <span class="math inline">\(y\)</span> variable is named <em>n</em>. Both variables are in the <em>d</em> data frame, so no need to specify <em>data=d</em> in the call to <code>Chart()</code> because the name <em>d</em> is assumed unless otherwise specified.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="A bar chart from a summary table">
+<p>For this example, the categorical <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> variable is named <em>Dept</em>, and the numerical <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> variable is named <em>n</em>. Both variables are in the <em>d</em> data frame, so no need to specify <em>data=d</em> in the call to <code>Chart()</code> because the name <em>d</em> is assumed unless otherwise specified.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="A bar chart from a summary table">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
+<i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Note</span>A bar chart from a summary table
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>If the numerical variable <span class="math inline">\(y\)</span> is explicitly specified without additional information, <code>Chart()</code> identifies the data in summary (pivot) table form instead of the original data values.</p>
+<p>If the numerical variable <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> is explicitly specified without additional information, <code>Chart()</code> identifies the data in summary (pivot) table form instead of the original data values.</p>
 </div>
 </div>
-<p>When the data are a summary table, <code>Chart()</code> directly reads the values of the <span class="math inline">\(y\)</span> variable when specified, here <em>n</em>, instead of computing its values. Naming the <span class="math inline">\(y\)</span> argument with <code>y=</code> before the variable name is optional, because <code>y</code> is the second parameter of <code>Chart()</code>, but the name makes the function call clearer.</p>
+<p>When the data are a summary table, <code>Chart()</code> directly reads the values of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> variable when specified, here <em>n</em>, instead of computing its values. Naming the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> argument with <code>y=</code> before the variable name is optional, because <code>y</code> is the second parameter of <code>Chart()</code>, but the name makes the function call clearer.</p>
 <div id="exm-bcsummary" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.2</strong></span> &nbsp;</p>
 </div>
@@ -672,22 +492,22 @@ Figure&nbsp;3.3: Instruction to create a bar chart for the categorical variable 
 <p>This R instruction, a function call, creates the identical bar chart shown in <a href="#fig-bc1" class="quarto-xref">Figure&nbsp;<span>3.2</span></a>. Here, instead of constructing the bar chart from the original measurements and letting <code>Chart()</code> implicitly calculate the summary table of departments and counts, <code>Chart()</code> directly accesses the already computed summary table. Include the numerical variable as the second parameter value in the call to <code>Chart()</code>, which indicates to read data from a two-column summary (pivot) table.</p>
 </section>
 <section id="more-bar-charts-and-beyond" class="level3" data-number="3.1.4">
-<h3 data-number="3.1.4" class="anchored" data-anchor-id="more-bar-charts-and-beyond"><span class="header-section-number">3.1.4</span> More Bar Charts and Beyond</h3>
+<h3 data-number="3.1.4"><span class="header-section-number">3.1.4</span> More Bar Charts and Beyond</h3>
 <p><span class="newthought">There is more to know.</span> The above discussion identified three ways to obtain the summary table on which the bar chart is based:</p>
 <ul>
 <li>compute the count for each category from the original data table</li>
 <li>provide the summary table directly</li>
 <li>compute a statistic for a numerical variable for each category</li>
 </ul>
-<p>The previous illustrations were limited to the first two methods as applied to the counts. An example of the third method is the bar chart of the mean salary for each department computed from the original data. To obtain this bar chart, specify the categorical variable, <span class="math inline">\(x\)</span>, the numerical variable, <span class="math inline">\(y\)</span>, and then specify the statistic to compute with the <a href="#params">parameter</a> <code>stat</code>, such as <code>stat="mean"</code>.</p>
+<p>The previous illustrations were limited to the first two methods as applied to the counts. An example of the third method is the bar chart of the mean salary for each department computed from the original data. To obtain this bar chart, specify the categorical variable, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, the numerical variable, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>, and then specify the statistic to compute with the <a href="#params">parameter</a> <code>stat</code>, such as <code>stat="mean"</code>.</p>
 </section>
 <section id="pc" class="level3" data-number="3.1.5">
-<h3 data-number="3.1.5" class="anchored" data-anchor-id="pc"><span class="header-section-number">3.1.5</span> Pie Chart of Counts</h3>
-<p><span class="newthought">The Chart() function provides multiple alternatives to the bar chart.</span> Data visualized as a bar chart for a single variable can also be represented with a <code>"dot"</code> chart, a <code>"pie"</code> chart, a <code>"radar"</code> chart, a <code>"bubble"</code> chart, a <code>"sunburst"</code> chart, a <code>"treemap"</code>, an <code>"icicle"</code> chart, and a <code>"profile"</code> chart. Specify the type of chart with the parameter <code>form</code>, where <code>"bar"</code> is the default choice. Here, we consider the most common alternative to the bar chart, the pie chart.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Pie Chart">
+<h3 data-number="3.1.5"><span class="header-section-number">3.1.5</span> Pie Chart of Counts</h3>
+<p><span class="newthought">The Chart() function provides multiple alternatives to the bar chart.</span> Data visualized as a bar chart for a single variable can also be represented with a <code>"dot"</code> chart, a <code>"pie"</code> chart, a <code>"radar"</code> chart, a <code>"bubble"</code> chart, a <code>"sunburst"</code> chart, a <code>"treemap"</code>, an <code>"icicle"</code> chart, a <code>"profile"</code> chart, and a <code>"waffle"</code> chart. Specify the type of chart with the parameter <code>form</code>, where <code>"bar"</code> is the default choice. Here, we consider the most common alternative to the bar chart, the pie chart.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Pie Chart">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
+<i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Note</span>Pie Chart
@@ -697,14 +517,14 @@ Figure&nbsp;3.3: Instruction to create a bar chart for the categorical variable 
 <p>Relate each level of a categorical variable to the area of a circle (pie) scaled according to the value of an associated numerical variable.</p>
 </div>
 </div>
-<p>As with the bar chart, obtain the pie chart of the frequencies of a categorical variable, generically named <span class="math inline">\(x\)</span>. Of course, replace the generic name with the actual variable name for any one analysis. After reading the data, create the ring chart version of the pie chart in <a href="#fig-ring" class="quarto-xref">Figure&nbsp;<span>3.5</span></a> by default.</p>
-<div id="fig-pcExplain" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Instruction to generate a pie (ring) chart of the counts of each category for the generically named categorical variable x in the d data frame.">
+<p>As with the bar chart, obtain the pie chart of the frequencies of a categorical variable, generically named <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>. Of course, replace the generic name with the actual variable name for any one analysis. After reading the data, create the ring chart version of the pie chart in <a href="#fig-ring" class="quarto-xref">Figure&nbsp;<span>3.5</span></a> by default.</p>
+<div id="fig-pcExplain" class="quarto-float quarto-figure quarto-figure-center" alt="Instruction to generate a pie (ring) chart of the counts of each category for the generically named categorical variable x in the d data frame.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pcExplain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/pcExplain.png" class="img-fluid figure-img" style="width:38.0%" alt="Instruction to generate a pie (ring) chart of the counts of each category for the generically named categorical variable x in the d data frame.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pcExplain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.4: Instruction to generate a pie (ring) chart of the counts of each category for the generically named categorical variable <span class="math inline">\(x\)</span> in the <span class="math inline">\(d\)</span> data frame.
+Figure&nbsp;3.4: Instruction to generate a pie (ring) chart of the counts of each category for the generically named categorical variable <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> in the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> data frame.
 </figcaption>
 </figure>
 </div>
@@ -712,41 +532,43 @@ Figure&nbsp;3.4: Instruction to generate a pie (ring) chart of the counts of eac
 <div id="exm-ring" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.3</strong></span> &nbsp;</p>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Chart</span>(Dept, <span class="at">form=</span><span class="st">"pie"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div id="fig-ring" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Ring chart version of a pie chart for variable Dept in the d data frame.">
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><span class="fu">Chart</span>(Dept, <span class="at">form=</span><span class="st">"pie"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-ring" class="cell-output-display quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ring-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/pc_ring.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%" alt="Ring chart version of a pie chart for variable Dept in the d data frame.">
+<div class="plotly html-widget html-fill-item" id="lessr-20261221095916.789-39327-3" style="width:45%;height:360px;"></div>
+<script type="application/json" data-for="lessr-20261221095916.789-39327-3">{"x":{"visdat":{"999f1ce12819":["function () ","plotlyVisDat"]},"cur_data":"999f1ce12819","attrs":{"999f1ce12819":{"labels":["ACCT","ADMN","FINC","MKTG","SALE"],"values":[5,6,4,6,15],"sort":false,"direction":"clockwise","hole":0.62,"domain":{"x":[0,1],"y":[0.029999999999999999,0.93000000000000005]},"text":["ACCT<br>14%","ADMN<br>17%","FINC<br>11%","MKTG<br>17%","SALE<br>42%"],"textinfo":"text","textposition":"inside","insidetextorientation":"radial","textfont":{"color":["white","white","white","white","white"],"size":24},"insidetextfont":{"color":["white","white","white","white","white"],"size":24},"outsidetextfont":{"color":["white","white","white","white","white"],"size":24},"automargin":false,"marker":{"colors":["rgba(67,152,208,0.900)","rgba(178,139,42,0.900)","rgba(95,161,64,0.900)","rgba(213,115,136,0.900)","rgba(154,132,214,0.900)"],"line":{"color":"rgba(0,0,0,0)","width":1}},"customdata":[0.1388888888888889,0.16666666666666666,0.1111111111111111,0.16666666666666666,0.41666666666666669],"hovertemplate":"Dept: %{label}<br>: %{value:.0f}<br>% of total: %{customdata:.2%}<extra><\/extra>","showlegend":false,"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"pie"}},"layout":{"margin":{"t":42,"r":20,"b":30,"l":20,"autoexpand":true},"hovermode":"closest","showlegend":true,"shapes":[{"type":"rect","xref":"paper","yref":"paper","x0":0,"y0":0,"x1":1,"y1":1,"fillcolor":"#FCFCFC","line":{"width":0},"layer":"below"}],"autosize":true,"uniformtext":{"minsize":8,"mode":"show"},"title":{"text":"Count of Dept","y":0.93999999999999995,"yanchor":"top","font":{"size":19,"color":"#262626"}},"paper_bgcolor":"#FFFFFF"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"responsive":true},"data":[{"labels":["ACCT","ADMN","FINC","MKTG","SALE"],"values":[5,6,4,6,15],"sort":false,"direction":"clockwise","hole":0.62,"domain":{"x":[0,1],"y":[0.029999999999999999,0.93000000000000005]},"text":["ACCT<br>14%","ADMN<br>17%","FINC<br>11%","MKTG<br>17%","SALE<br>42%"],"textinfo":"text","textposition":["inside","inside","inside","inside","inside"],"insidetextorientation":"radial","textfont":{"color":["white","white","white","white","white"],"size":24},"insidetextfont":{"color":["white","white","white","white","white"],"size":24},"outsidetextfont":{"color":["white","white","white","white","white"],"size":24},"automargin":false,"marker":{"color":"rgba(31,119,180,1)","colors":["rgba(67,152,208,0.900)","rgba(178,139,42,0.900)","rgba(95,161,64,0.900)","rgba(213,115,136,0.900)","rgba(154,132,214,0.900)"],"line":{"color":["#FFFFFF00","#FFFFFF00","#FFFFFF00","#FFFFFF00","#FFFFFF00"],"width":[1.6000000000000001,1.6000000000000001,1.6000000000000001,1.6000000000000001,1.6000000000000001]}},"customdata":[0.1388888888888889,0.16666666666666666,0.1111111111111111,0.16666666666666666,0.41666666666666669],"hovertemplate":["Dept: %{label}<br>: %{value:.0f}<br>% of total: %{customdata:.2%}<extra><\/extra>","Dept: %{label}<br>: %{value:.0f}<br>% of total: %{customdata:.2%}<extra><\/extra>","Dept: %{label}<br>: %{value:.0f}<br>% of total: %{customdata:.2%}<extra><\/extra>","Dept: %{label}<br>: %{value:.0f}<br>% of total: %{customdata:.2%}<extra><\/extra>","Dept: %{label}<br>: %{value:.0f}<br>% of total: %{customdata:.2%}<extra><\/extra>"],"showlegend":false,"type":"pie","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ring-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3.5: Ring chart version of a pie chart for variable Dept in the d data frame.
 </figcaption>
 </figure>
 </div>
+</div>
 <p>The doughnut or ring chart is a reasonable alternative to the standard bar chart. The <code>lessR</code> function <code>Chart()</code> can also create the “old-fashioned” pie chart, such as <a href="#fig-hole0" class="quarto-xref">Figure&nbsp;<span>3.6</span></a>. We have seen the summary statistics several times now, so turn off the output to the R Console here with the <code>quiet</code> <a href="#params">parameter</a>. Set the hole size in the doughnut or ring chart with the parameter <code>hole</code>, which specifies the proportion of the pie occupied by the hole.</p>
 <div id="exm-hole0" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.4</strong></span> &nbsp;</p>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Chart</span>(Dept, <span class="at">hole=</span><span class="dv">0</span>, <span class="at">form=</span><span class="st">"pie"</span>, <span class="at">quiet=</span><span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div id="fig-hole0" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Standard pie chart of variable Dept in the d data frame.">
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><span class="fu">Chart</span>(Dept, <span class="at">hole=</span><span class="dv">0</span>, <span class="at">form=</span><span class="st">"pie"</span>, <span class="at">quiet=</span><span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-hole0" class="cell-output-display quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-hole0-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/pc_full.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%" alt="Standard pie chart of variable Dept in the d data frame.">
+<div class="plotly html-widget html-fill-item" id="lessr-20261221095916.812-39327-4" style="width:45%;height:360px;"></div>
+<script type="application/json" data-for="lessr-20261221095916.812-39327-4">{"x":{"visdat":{"999f7e2c1097":["function () ","plotlyVisDat"]},"cur_data":"999f7e2c1097","attrs":{"999f7e2c1097":{"labels":["ACCT","ADMN","FINC","MKTG","SALE"],"values":[5,6,4,6,15],"sort":false,"direction":"clockwise","hole":0,"domain":{"x":[0,1],"y":[0.029999999999999999,0.93000000000000005]},"text":["ACCT<br>14%","ADMN<br>17%","FINC<br>11%","MKTG<br>17%","SALE<br>42%"],"textinfo":"text","textposition":"inside","insidetextorientation":"radial","textfont":{"color":["white","white","white","white","white"],"size":13},"insidetextfont":{"color":["white","white","white","white","white"],"size":13},"outsidetextfont":{"color":["white","white","white","white","white"],"size":13},"automargin":false,"marker":{"colors":["rgba(67,152,208,0.900)","rgba(178,139,42,0.900)","rgba(95,161,64,0.900)","rgba(213,115,136,0.900)","rgba(154,132,214,0.900)"],"line":{"color":"rgba(0,0,0,0)","width":1}},"customdata":[0.1388888888888889,0.16666666666666666,0.1111111111111111,0.16666666666666666,0.41666666666666669],"hovertemplate":"Dept: %{label}<br>: %{value:.0f}<br>% of total: %{customdata:.2%}<extra><\/extra>","showlegend":false,"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"pie"}},"layout":{"margin":{"t":42,"r":20,"b":30,"l":20,"autoexpand":true},"hovermode":"closest","showlegend":true,"shapes":[{"type":"rect","xref":"paper","yref":"paper","x0":0,"y0":0,"x1":1,"y1":1,"fillcolor":"#FCFCFC","line":{"width":0},"layer":"below"}],"autosize":true,"uniformtext":{"minsize":8,"mode":"show"},"title":{"text":"Count of Dept","y":0.93999999999999995,"yanchor":"top","font":{"size":19,"color":"#262626"}},"paper_bgcolor":"#FFFFFF"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"responsive":true},"data":[{"labels":["ACCT","ADMN","FINC","MKTG","SALE"],"values":[5,6,4,6,15],"sort":false,"direction":"clockwise","hole":0,"domain":{"x":[0,1],"y":[0.029999999999999999,0.93000000000000005]},"text":["ACCT<br>14%","ADMN<br>17%","FINC<br>11%","MKTG<br>17%","SALE<br>42%"],"textinfo":"text","textposition":["inside","inside","inside","inside","inside"],"insidetextorientation":"radial","textfont":{"color":["white","white","white","white","white"],"size":13},"insidetextfont":{"color":["white","white","white","white","white"],"size":13},"outsidetextfont":{"color":["white","white","white","white","white"],"size":13},"automargin":false,"marker":{"color":"rgba(31,119,180,1)","colors":["rgba(67,152,208,0.900)","rgba(178,139,42,0.900)","rgba(95,161,64,0.900)","rgba(213,115,136,0.900)","rgba(154,132,214,0.900)"],"line":{"color":["#FFFFFF00","#FFFFFF00","#FFFFFF00","#FFFFFF00","#FFFFFF00"],"width":[1.6000000000000001,1.6000000000000001,1.6000000000000001,1.6000000000000001,1.6000000000000001]}},"customdata":[0.1388888888888889,0.16666666666666666,0.1111111111111111,0.16666666666666666,0.41666666666666669],"hovertemplate":["Dept: %{label}<br>: %{value:.0f}<br>% of total: %{customdata:.2%}<extra><\/extra>","Dept: %{label}<br>: %{value:.0f}<br>% of total: %{customdata:.2%}<extra><\/extra>","Dept: %{label}<br>: %{value:.0f}<br>% of total: %{customdata:.2%}<extra><\/extra>","Dept: %{label}<br>: %{value:.0f}<br>% of total: %{customdata:.2%}<extra><\/extra>","Dept: %{label}<br>: %{value:.0f}<br>% of total: %{customdata:.2%}<extra><\/extra>"],"showlegend":false,"type":"pie","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hole0-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.6: Standard pie chart of variable <em>Dept</em> in the <span class="math inline">\(d\)</span> data frame.
+Figure&nbsp;3.6: Standard pie chart of variable Dept in the d data frame.
 </figcaption>
 </figure>
+</div>
 </div>
 <p>The default hole size is 0.62. Set that value to 0 to close the hole.</p>
 </section>
 <section id="other-charts" class="level3" data-number="3.1.6">
-<h3 data-number="3.1.6" class="anchored" data-anchor-id="other-charts"><span class="header-section-number">3.1.6</span> Other Charts</h3>
-<p><code>Chart()</code> can create nine types of charts. As shown, specify the type of chart with the <code>form</code> parameter.</p>
+<h3 data-number="3.1.6"><span class="header-section-number">3.1.6</span> Other Charts</h3>
+<p><code>Chart()</code> can create twelve types of charts. As shown, specify the type of chart with the <code>form</code> parameter.</p>
 <ul>
 <li>Bar chart with <code>form="bar"</code>, the default value</li>
 <li>Dot chart with <code>form="dot"</code></li>
@@ -757,16 +579,22 @@ Figure&nbsp;3.6: Standard pie chart of variable <em>Dept</em> in the <span class
 <li>Icicle chart with <code>form="icicle"</code></li>
 <li>Treemap chart with <code>form="treemap"</code></li>
 <li>Profile chart with <code>form="profile"</code></li>
+<li>Waffle chart with <code>form="waffle"</code></li>
+</ul>
+<p>Two more forms visualize the relationship of two categorical variables, with the second variable specified with the <code>by</code> parameter.</p>
+<ul>
+<li>Mosaic plot with <code>form="mosaic"</code></li>
+<li>Association plot with <code>form="assoc"</code></li>
 </ul>
 </section>
 </section>
 <section id="hist" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="hist"><span class="header-section-number">3.2</span> Histogram</h2>
+<h2 data-number="3.2"><span class="header-section-number">3.2</span> Histogram</h2>
 <p><span class="newthought">For a continuous variable, one possibility plots the counts with a histogram.</span> Unlike a categorical variable, a continuous variable presents many different, numeric values. The underlying continuity requires a different approach than for the bar chart, the binning of the data. The resulting visualization of how the values of a continuous variable are distributed is a <em>histogram</em>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Bins">
+<div class="callout callout-style-default callout-note callout-titled" title="Bins">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
+<i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Note</span>Bins
@@ -776,10 +604,10 @@ Figure&nbsp;3.6: Standard pie chart of variable <em>Dept</em> in the <span class
 <p>A sequence of adjacent, non-overlapping intervals, each generally of the same size.</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Histogram">
+<div class="callout callout-style-default callout-note callout-titled" title="Histogram">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
+<i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Note</span>Histogram
@@ -789,14 +617,14 @@ Figure&nbsp;3.6: Standard pie chart of variable <em>Dept</em> in the <span class
 <p>Group similar data values from a continuous variable together into a bin, then assign a single count to each bin.</p>
 </div>
 </div>
-<p>The <code>lessR</code> function for plotting the distribution of a single continuous variable along the <span class="math inline">\(x\)</span>-axis is <code>X()</code>. One way to create the histogram and associated statistics from a continuous variable using <code>lessR</code> is to enter <code>interact("X")</code> into the R Console. Or, directly call the <code>lessR</code> function <code>X()</code>. In this example, create the histogram for the generic variable <span class="math inline">\(x\)</span>.</p>
-<div id="fig-hsExplain" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Instruction to generate a histogram of the counts for each bin for the generically named continuous variable x in the d data frame.">
+<p>The <code>lessR</code> function for plotting the distribution of a single continuous variable along the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>-axis is <code>X()</code>. One way to create the histogram and associated statistics from a continuous variable using <code>lessR</code> is to enter <code>interact("X")</code> into the R Console. Or, directly call the <code>lessR</code> function <code>X()</code>. In this example, create the histogram for the generic variable <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
+<div id="fig-hsExplain" class="quarto-float quarto-figure quarto-figure-center" alt="Instruction to generate a histogram of the counts for each bin for the generically named continuous variable x in the d data frame.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-hsExplain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/hsExplain.png" class="img-fluid figure-img" style="width:42.0%" alt="Instruction to generate a histogram of the counts for each bin for the generically named continuous variable x in the d data frame.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hsExplain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.7: Instruction to generate a histogram of the counts for each bin for the generically named continuous variable <span class="math inline">\(x\)</span> in the <span class="math inline">\(d\)</span> data frame.
+Figure&nbsp;3.7: Instruction to generate a histogram of the counts for each bin for the generically named continuous variable <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> in the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> data frame.
 </figcaption>
 </figure>
 </div>
@@ -806,9 +634,9 @@ Figure&nbsp;3.7: Instruction to generate a histogram of the counts for each bin 
 <p><span class="theorem-title"><strong>Example 3.5</strong></span> &nbsp;</p>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">X</span>(Salary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><span class="fu">X</span>(Salary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-hs1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Histogram of employee annual Salary with the default bin width of 10,000, ranging from about 56,000 to 144,000 and skewed to the right, with most salaries between 50,000 and 90,000.">
+<div id="fig-hs1" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center" alt="Histogram of employee annual Salary with the default bin width of 10,000, ranging from about 56,000 to 144,000 and skewed to the right, with most salaries between 50,000 and 90,000.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-hs1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-Visualization_files/figure-html/fig-hs1-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:82.0%" alt="Histogram of employee annual Salary with the default bin width of 10,000, ranging from about 56,000 to 144,000 and skewed to the right, with most salaries between 50,000 and 90,000.">
@@ -827,9 +655,9 @@ Figure&nbsp;3.8: Histogram of Salary.
 <p><span class="theorem-title"><strong>Example 3.6</strong></span> &nbsp;</p>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">X</span>(Salary, <span class="at">bin_width=</span><span class="dv">13000</span>, <span class="at">quiet=</span><span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><span class="fu">X</span>(Salary, <span class="at">bin_width=</span><span class="dv">13000</span>, <span class="at">quiet=</span><span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-binwidth" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Histogram of employee annual Salary with a bin width of 13,000, smoother than the default histogram and skewed to the right.">
+<div id="fig-binwidth" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center" alt="Histogram of employee annual Salary with a bin width of 13,000, smoother than the default histogram and skewed to the right.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-binwidth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-Visualization_files/figure-html/fig-binwidth-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:82.0%" alt="Histogram of employee annual Salary with a bin width of 13,000, smoother than the default histogram and skewed to the right.">
@@ -843,14 +671,14 @@ Figure&nbsp;3.9: Histogram of Salaries with a specified bin width of 13000.
 </div>
 <p>There are many different parameters for most functions, discussed in the next section.</p>
 </section>
-<section id="params" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="params"><span class="header-section-number">3.3</span> Parameter Values</h2>
+<section id="params" class="level2 page-columns page-full" data-number="3.3">
+<h2 data-number="3.3"><span class="header-section-number">3.3</span> Parameter Values</h2>
 <p><span class="newthought">A variety of conditions control the output of each analysis, text or visualization.</span> A bar chart or a histogram, for example, requires colors for the bars, colors for the bar edges, labels for the axes, and many other characteristics. In terms of text output, for example, the maximum width of each line must be pre-set before analysis begins.</p>
 <p>Characteristics, such as bar color and maximum line width, are not hard-coded into the function but instead can be customized. This logic applies to any analysis system, such as Excel or R.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Parameter">
+<div class="callout callout-style-default callout-note callout-titled" title="Parameter">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
+<i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Note</span>Parameter
@@ -862,10 +690,10 @@ Figure&nbsp;3.9: Histogram of Salaries with a specified bin width of 13000.
 </div>
 <p>Each function includes parameters to customize input or output. For any bar chart or histogram function from any analysis system, such as Excel or R, one parameter sets the color of the bars, and another parameter sets the color of the bar edges.</p>
 <p>To use a function and have to manually select all the parameter values would be much too tedious.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Default parameter value">
+<div class="callout callout-style-default callout-note callout-titled" title="Default parameter value">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
+<i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Note</span>Default parameter value
@@ -876,13 +704,13 @@ Figure&nbsp;3.9: Histogram of Salaries with a specified bin width of 13000.
 </div>
 </div>
 <p>Each function has several or even many parameters, each set to a default value. For example, the <code>Chart()</code> and <code>X()</code> parameter <code>fill</code> sets the color that fills the bars. By default, <code>Chart()</code> displays each bar in a different color, but the bars can also be set at the same color. To change the color of all the bars to a blue shade, in <a href="#fig-bcblue" class="quarto-xref">Figure&nbsp;<span>3.10</span></a> set the <code>fill</code> parameter to <code>"steelblue"</code>, one of many R-defined colors.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Again, set the parameter <code>quiet</code> to <code>TRUE</code> to suppress the statistical output.</p>
-<div id="exm-bcblue" class="theorem example">
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;View all R color names and colors with the <code>lessR</code> function <code>showColors()</code>.</p></div></div><div id="exm-bcblue" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.7</strong></span> &nbsp;</p>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Chart</span>(Dept, <span class="at">fill=</span><span class="st">"steelblue"</span>, <span class="at">quiet=</span><span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><span class="fu">Chart</span>(Dept, <span class="at">fill=</span><span class="st">"steelblue"</span>, <span class="at">quiet=</span><span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-bcblue" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Bar chart of the number of employees in each department with all bars filled steelblue: ACCT 5, ADMN 6, FINC 4, MKTG 6, and SALE 15.">
+<div id="fig-bcblue" class="quarto-float quarto-figure quarto-figure-center" data-fig-align="center" alt="Bar chart of the number of employees in each department with all bars filled steelblue: ACCT 5, ADMN 6, FINC 4, MKTG 6, and SALE 15.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-bcblue-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-Visualization_files/figure-html/fig-bcblue-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:82.0%" alt="Bar chart of the number of employees in each department with all bars filled steelblue: ACCT 5, ADMN 6, FINC 4, MKTG 6, and SALE 15.">
@@ -898,7 +726,7 @@ Figure&nbsp;3.10: Bar chart with bars filled a shade of blue.
 <p><span class="vid">Video</span>: <a href="https://media.pdx.edu/media/t/1_qs5y0tev" target="_blank" rel="noopener noreferrer">Examine the code created for <code>Chart()</code></a> from the interactive session. [3:26]</p>
 <p>Parameter values, the arguments of a function, can be numeric or a character string, such as a word or a letter. As is true of all computer analysis systems, such as Excel and R, if a parameter value is a character string, enclose its value in quotes. For example, <code>"steelblue"</code>. Specify numbers without quotes, such as 13000 in the previous example of setting the bin width of a histogram.</p>
 <p>As is true of Excel, R, and other analysis systems, the general format for setting a parameter value <em>within</em> the call to a function follows in <a href="#fig-parameters" class="quarto-xref">Figure&nbsp;<span>3.11</span></a>. The three dots, <code>...</code>, in the figure indicate other stuff that is part of the function call, such as a variable name.</p>
-<div id="fig-parameters" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A parameter and its value in a function call.">
+<div id="fig-parameters" class="quarto-float quarto-figure quarto-figure-center" alt="A parameter and its value in a function call.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-parameters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/Parameters.png" class="img-fluid figure-img" style="width:50.0%" alt="A parameter and its value in a function call.">
@@ -915,8 +743,8 @@ Figure&nbsp;3.11: A parameter and its value in a function call.
 <p>As another example, there is a <em>data</em> parameter for <code>lessR</code> analysis functions, such as <code>Chart()</code>, that specifies the name of the data table that contains the variable(s) to analyze. These functions default to the data table name <em>d</em>, so no need to specify the parameter if referring to the default name.</p>
 </section>
 <section id="summary" class="level2" data-number="3.4">
-<h2 data-number="3.4" class="anchored" data-anchor-id="summary"><span class="header-section-number">3.4</span> Summary</h2>
-<p><span class="newthought">To use R to do a data analysis requires at least three R function calls.</span> Run R either on your <a href="01-Intro.html#start">computer</a> or in the <a href="http://web.pdx.edu/~gerbing/R/RStudioCloud.pdf" target="_blank" rel="noopener">cloud</a>.</p>
+<h2 data-number="3.4"><span class="header-section-number">3.4</span> Summary</h2>
+<p><span class="newthought">To use R to do a data analysis requires at least three R function calls.</span> Run R either on your <a href="01-Intro.html#start">computer</a> or in the <a href="05-Cloud.html">cloud</a>.</p>
 <ol type="1">
 <li>Retrieve the <code>lessR</code> functions from your R <a href="01-Intro.html#lessR">library</a> <code>library("lessR")</code></li>
 <li>Read the data from a file into R:<br>
@@ -933,36 +761,102 @@ or,<br>
 
 
 </section>
-<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
-<hr>
-<ol>
-<li id="fn1"><p>View all R color names and colors with the <code>lessR</code> function <code>showColors()</code>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
-</section>
+
 
 </main> <!-- /main -->
+<!-- ADA (Canvas Ally) fixes for htmlwidgets: plotly and leaflet/mapview.
+     Included after the body by each course _quarto.yml. The widgets draw
+     themselves after the page loads, so the fixes run then and again
+     whenever a widget redraws.
+     1. Icon-only links and buttons (plotly toolbar, leaflet Layers) have
+        a tooltip but no text: copy the tooltip into aria-label and into
+        visually hidden text.
+     2. plotly's toolbar logo carries id="symbol" in every chart: drop it.
+        Any other id repeated inside a widget gets a numeric suffix.
+     3. Images inside a widget without alt get alt="" (decorative). -->
+<script>
+(function () {
+  function fix() {
+    var widgets = document.querySelectorAll('.html-widget, .plotly, .leaflet-container');
+    widgets.forEach(function (w) {
+      w.querySelectorAll('a, button').forEach(function (a) {
+        if (a.textContent.trim() || a.hasAttribute('data-a11y')) return;
+        var t = a.getAttribute('data-title') || a.getAttribute('title') ||
+                a.getAttribute('aria-label');
+        if (!t) return;
+        a.setAttribute('data-a11y', '1');
+        a.setAttribute('aria-label', t);
+        var s = document.createElement('span');
+        s.className = 'visually-hidden';
+        s.textContent = t;
+        a.appendChild(s);
+      });
+      w.querySelectorAll('.modebar [id]').forEach(function (e) {
+        e.removeAttribute('id');
+      });
+      w.querySelectorAll('img:not([alt])').forEach(function (i) {
+        i.setAttribute('alt', '');
+      });
+    });
+    var seen = {};
+    document.querySelectorAll('[id]').forEach(function (e) {
+      var id = e.id;
+      if (!seen[id]) { seen[id] = 1; return; }
+      if (!e.closest('.html-widget, .plotly, .leaflet-container')) return;
+      seen[id] += 1;
+      e.id = id + '-' + seen[id];
+    });
+  }
+  var pending = null;
+  function later() {
+    if (pending) clearTimeout(pending);
+    pending = setTimeout(fix, 150);
+  }
+  window.addEventListener('load', function () {
+    fix();
+    new MutationObserver(later).observe(document.body,
+      {childList: true, subtree: true});
+  });
+})();
+</script>
+<!-- Quarto book with toc-location: left: move the chapter's table of
+     contents from below the chapter list to just under the current
+     chapter's name, so the sidebar reads as one table of contents. The
+     TOC is moved, not copied, so no id repeats. -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var toc = document.getElementById('TOC');
+  var cur = document.querySelector('#quarto-sidebar .sidebar-link.active');
+  if (!toc || !cur) return;
+  // the heading is hidden but kept, quarto.js looks for it
+  toc.setAttribute('aria-label', 'Sections of this chapter');
+  toc.classList.add('toc-nested');
+  cur.closest('li.sidebar-item').appendChild(toc);
+});
+</script>
+<style>
+/* the chapter's sections hang from its name on a thin rule, indented by
+   level, text no smaller than .9em */
+#quarto-sidebar nav.toc-nested {
+  margin: 0.3em 0 0.6em 0.5em;
+  padding-left: 0.6em;
+  border-left: 2px solid #dee2e6;
+  font-size: 0.92rem;
+}
+#quarto-sidebar nav.toc-nested ul {
+  list-style: none; margin: 0; padding-left: 0.8em;
+}
+#quarto-sidebar nav.toc-nested > ul {padding-left: 0;}
+#quarto-sidebar nav.toc-nested a {
+  display: block; padding: 0.15em 0; line-height: 1.3;
+  font-size: inherit; border-left: none;
+}
+#quarto-sidebar nav.toc-nested a.active {font-weight: 600;}
+#quarto-sidebar nav.toc-nested #toc-title {display: none;}
+#quarto-sidebar .sidebar-link.active {font-weight: 600;}
+</style>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    // Ensure there is a toggle, if there isn't float one in the top right
-    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
-      const i = window.document.createElement("i");
-      i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
-    }
-    setColorSchemeToggle(hasAlternateSentinel())
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -1072,140 +966,6 @@ or,<br>
         config.onUntrigger = onUntriggerFn;
       }
       window.tippy(el, config); 
-    }
-    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-    for (var i=0; i<noterefs.length; i++) {
-      const ref = noterefs[i];
-      tippyHover(ref, function() {
-        // use id or data attribute instead here
-        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-        try { href = new URL(href).hash; } catch {}
-        const id = href.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note) {
-          return note.innerHTML;
-        } else {
-          return "";
-        }
-      });
-    }
-    const xrefs = window.document.querySelectorAll('a.quarto-xref');
-    const processXRef = (id, note) => {
-      // Strip column container classes
-      const stripColumnClz = (el) => {
-        el.classList.remove("page-full", "page-columns");
-        if (el.children) {
-          for (const child of el.children) {
-            stripColumnClz(child);
-          }
-        }
-      }
-      stripColumnClz(note)
-      if (id === null || id.startsWith('sec-')) {
-        // Special case sections, only their first couple elements
-        const container = document.createElement("div");
-        if (note.children && note.children.length > 2) {
-          container.appendChild(note.children[0].cloneNode(true));
-          for (let i = 1; i < note.children.length; i++) {
-            const child = note.children[i];
-            if (child.tagName === "P" && child.innerText === "") {
-              continue;
-            } else {
-              container.appendChild(child.cloneNode(true));
-              break;
-            }
-          }
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(container);
-          }
-          return container.innerHTML
-        } else {
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(note);
-          }
-          return note.innerHTML;
-        }
-      } else {
-        // Remove any anchor links if they are present
-        const anchorLink = note.querySelector('a.anchorjs-link');
-        if (anchorLink) {
-          anchorLink.remove();
-        }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(note);
-        }
-        if (note.classList.contains("callout")) {
-          return note.outerHTML;
-        } else {
-          return note.innerHTML;
-        }
-      }
-    }
-    for (var i=0; i<xrefs.length; i++) {
-      const xref = xrefs[i];
-      tippyHover(xref, undefined, function(instance) {
-        instance.disable();
-        let url = xref.getAttribute('href');
-        let hash = undefined; 
-        if (url.startsWith('#')) {
-          hash = url;
-        } else {
-          try { hash = new URL(url).hash; } catch {}
-        }
-        if (hash) {
-          const id = hash.replace(/^#\/?/, "");
-          const note = window.document.getElementById(id);
-          if (note !== null) {
-            try {
-              const html = processXRef(id, note.cloneNode(true));
-              instance.setContent(html);
-            } finally {
-              instance.enable();
-              instance.show();
-            }
-          } else {
-            // See if we can fetch this
-            fetch(url.split('#')[0])
-            .then(res => res.text())
-            .then(html => {
-              const parser = new DOMParser();
-              const htmlDoc = parser.parseFromString(html, "text/html");
-              const note = htmlDoc.getElementById(id);
-              if (note !== null) {
-                const html = processXRef(id, note);
-                instance.setContent(html);
-              } 
-            }).finally(() => {
-              instance.enable();
-              instance.show();
-            });
-          }
-        } else {
-          // See if we can fetch a full url (with no hash to target)
-          // This is a special case and we should probably do some content thinning / targeting
-          fetch(url)
-          .then(res => res.text())
-          .then(html => {
-            const parser = new DOMParser();
-            const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.querySelector('main.content');
-            if (note !== null) {
-              // This should only happen for chapter cross references
-              // (since there is no id in the URL)
-              // remove the first header
-              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-                note.children[0].remove();
-              }
-              const html = processXRef(null, note);
-              instance.setContent(html);
-            } 
-          }).finally(() => {
-            instance.enable();
-            instance.show();
-          });
-        }
-      }, function(instance) {
-      });
     }
         let selectedAnnoteEl;
         const selectorForAnnotation = ( cell, annotation) => {
@@ -1320,43 +1080,6 @@ or,<br>
             }
           });
         }
-    const findCites = (el) => {
-      const parentEl = el.parentElement;
-      if (parentEl) {
-        const cites = parentEl.dataset.cites;
-        if (cites) {
-          return {
-            el,
-            cites: cites.split(' ')
-          };
-        } else {
-          return findCites(el.parentElement)
-        }
-      } else {
-        return undefined;
-      }
-    };
-    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-    for (var i=0; i<bibliorefs.length; i++) {
-      const ref = bibliorefs[i];
-      const citeInfo = findCites(ref);
-      if (citeInfo) {
-        tippyHover(citeInfo.el, function() {
-          var popup = window.document.createElement('div');
-          citeInfo.cites.forEach(function(cite) {
-            var citeDiv = window.document.createElement('div');
-            citeDiv.classList.add('hanging-indent');
-            citeDiv.classList.add('csl-entry');
-            var biblioDiv = window.document.getElementById('ref-' + cite);
-            if (biblioDiv) {
-              citeDiv.innerHTML = biblioDiv.innerHTML;
-            }
-            popup.appendChild(citeDiv);
-          });
-          return popup.innerHTML;
-        });
-      }
-    }
   });
   </script>
 <nav class="page-navigation">
