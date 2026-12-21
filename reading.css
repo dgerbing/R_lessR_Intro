@@ -1,0 +1,388 @@
+@import 'https://fonts.googleapis.com/css?family=Istok+Web|Oxygen|Palanquin';
+@import 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css';
+body {
+/* font-family: 'Source Sans Pro', Arial, Helvetica, sans-serif;  */
+/*   font-family: 'Crimson Text', Arial, Helvetica, sans-serif;  */
+ font-family: 'Palanquin', Arial, Helvetica, sans-serif;
+ font-size: 1.1;
+ margin-top: 0;
+}
+
+span.newthought {
+  font-variant: small-caps;
+  font-size: 1.1em;
+}
+
+p.caption {
+  color: #777;
+  margin-top: 10px;
+}
+code {
+  white-space: inherit;
+  font-size: .85em;
+}
+pre {
+  word-break: normal;
+  word-wrap: normal;
+}
+pre code {
+  white-space: inherit;
+  font-size: .95em;
+}
+/* console output of R, such as from Read(), smaller than the code,
+   but no smaller than 9pt (12px) for ADA */
+.cell-output-stdout code {
+  font-size: 0.83em;
+}
+/* inside a callout or the margin the text is already 90%, so the .83em
+   above would drop console output to about 8.3pt; scale it to match output
+   elsewhere, about 9.25pt (12.3px) */
+.callout .cell-output-stdout code,
+.column-margin .cell-output-stdout code {
+  font-size: 0.92em;
+}
+
+/* ADA: links and buttons at least 24px tall to select with a pointer */
+#TOC .nav-link {
+  min-height: 24px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.code-copy-button {
+  min-width: 24px;
+  min-height: 24px;
+}
+/* the light/dark mode toggle in the title banner, 17px wide by default */
+.quarto-color-scheme-toggle {
+  min-width: 24px;
+  min-height: 24px;
+}
+/* the # link that appears beside a heading on hover, 21px by default */
+.anchorjs-link {
+  display: inline-block;
+  min-width: 24px;
+  min-height: 24px;
+}
+/* the toolbar buttons above an interactive plotly chart, 22px by default */
+.js-plotly-plot .plotly .modebar-btn {
+  height: 24px;
+  min-height: 24px;
+}
+
+/* ADA contrast, light mode: text at least 7:1 on its background, same hue
+   as the cosmo theme colors it replaces */
+a, a:visited {color: #2050ba;}
+#TOC .nav-link.active {color: #2050ba !important;}
+.text-muted, figcaption, .figure-caption, .column-margin, .margin-aside,
+.quarto-title-meta-heading, .quarto-title-meta-contents p, .blockquote,
+blockquote {
+  color: #54585b;
+}
+:not(pre) > code {color: #7511ae;}
+caption {color: #54585b;}
+blockquote.q, blockquote.q footer {color: #494d4f;}
+/* a syntax form set off in the text, such as d[rows, columns] */
+.syntaxform {color: #315a7d;}
+
+/* the syntax highlighting of the default Quarto light theme, darkened to
+   7:1 on the code background, same hue; dark mode has its own colors */
+body:not(.quarto-dark) div.sourceCode code span.al,
+body:not(.quarto-dark) div.sourceCode code span.bn,
+body:not(.quarto-dark) div.sourceCode code span.dt,
+body:not(.quarto-dark) div.sourceCode code span.dv,
+body:not(.quarto-dark) div.sourceCode code span.er,
+body:not(.quarto-dark) div.sourceCode code span.fl,
+body:not(.quarto-dark) div.sourceCode code span.pp {color: #9d0000;}
+body:not(.quarto-dark) div.sourceCode code span.an,
+body:not(.quarto-dark) div.sourceCode code span.co,
+body:not(.quarto-dark) div.sourceCode code span.cv,
+body:not(.quarto-dark) div.sourceCode code span.do,
+body:not(.quarto-dark) div.sourceCode code span.in,
+body:not(.quarto-dark) div.sourceCode code span.op,
+body:not(.quarto-dark) div.sourceCode code span.sc,
+body:not(.quarto-dark) div.sourceCode code span.wa {color: #4c4c4c;}
+body:not(.quarto-dark) div.sourceCode code span.ch,
+body:not(.quarto-dark) div.sourceCode code span.ss,
+body:not(.quarto-dark) div.sourceCode code span.st,
+body:not(.quarto-dark) div.sourceCode code span.vs {color: #175637;}
+body:not(.quarto-dark) div.sourceCode code span.at {color: #465017;}
+body:not(.quarto-dark) div.sourceCode code span.cn {color: #6b4301;}
+body:not(.quarto-dark) div.sourceCode code span.fu {color: #3a478b;}
+body:not(.quarto-dark) div.sourceCode code span.im {color: #00536f;}
+
+/* ADA contrast, dark mode (the slate theme): the theme's gray body text,
+   and the light-mode heading, link, and accent colors are too dark on the
+   dark background, so each is lightened to at least 7:1, same hue */
+body.quarto-dark {color: #dee2e6;}
+body.quarto-dark h1, body.quarto-dark h2, body.quarto-dark h3,
+body.quarto-dark h4, body.quarto-dark h5, body.quarto-dark h6,
+body.quarto-dark .h1, body.quarto-dark .h2, body.quarto-dark .h3 {
+  color: #b1bfd8;
+}
+body.quarto-dark h1.title {color: inherit;}
+body.quarto-dark a, body.quarto-dark a:visited {color: #a6bef4;}
+body.quarto-dark #TOC .nav-link {color: #c8ccd0;}
+body.quarto-dark #TOC .nav-link.active {color: #a6bef4 !important;}
+body.quarto-dark .text-muted, body.quarto-dark figcaption,
+body.quarto-dark .figure-caption, body.quarto-dark .column-margin,
+body.quarto-dark .margin-aside, body.quarto-dark .quarto-title-meta-heading,
+body.quarto-dark caption, body.quarto-dark blockquote.q footer,
+body.quarto-dark .quarto-title-meta-contents p, body.quarto-dark #toc-title,
+body.quarto-dark .blockquote, body.quarto-dark blockquote,
+body.quarto-dark .quarto-sidebar-toggle,
+body.quarto-dark .quarto-sidebar-toggle-title {
+  color: #c8ccd0;
+}
+body.quarto-dark :not(pre) > code {
+  background-color: #3a3f44;
+  color: #e6c8f5;
+}
+body.quarto-dark dfn {color: #d6b6bf;}
+body.quarto-dark .syntaxform {color: #9dbdd7;}
+body.quarto-dark blockquote p em {color: #b1bfd8;}
+body.quarto-dark blockquote.q {background-color: #32363b;}
+body.quarto-dark .vid {color: #dee2e6; background-color: #2f3a52;}
+body.quarto-dark li::marker {color: #c8ccd0;}
+body.quarto-dark .quarto-sidebar-toggle-title {color: #c8ccd0 !important;}
+
+h1, h2, h3, h4, h5 {
+  font-style: italic;
+  color: rgb(47, 84, 150);
+}
+
+h1 {
+  margin-top: 2em;
+  font-style: italic;
+  font-size: 2em;
+}
+
+h2 {
+  margin-top: 1.5em;
+  font-size: 1.5em;
+  border: none;
+}
+
+h3 {
+  margin-top: 1.75em;
+  margin-bottom: 1em;
+  font-size: 1.25em;
+}
+
+h4 {
+  margin-top: 1.5em;
+  font-size: 1.1em;
+}
+
+/* a step below h4: smaller and upright, same color */
+h5 {
+  margin-top: 1.25em;
+  font-size: 1em;
+  font-style: normal;
+}
+
+h1.title {
+  font-size: 2.25em;
+  font-weight: 500;
+}
+
+li::marker {
+  color: rgb(150, 150, 150);
+}
+
+/*
+ul {
+list-style-type: circle;
+}
+*/
+/*
+
+ul li {
+    list-style-type: none;
+    position: relative;
+}
+
+ul li::before {
+  content: '✓';
+  font-size: 1em;
+  color: rgb(200,190,180);
+  left: -1em;
+  position: absolute;
+}
+ */
+
+dfn {
+  color: #7d1633;
+  font-style: normal;
+  font-weight: 600;
+}
+
+blockquote p em{
+  color: rgb(37, 74, 135);
+  font-weight: 600;
+  border-left-color: rgb(47, 84, 150)
+}
+
+blockquote.q {
+  background-color: rgb(235,235,245);
+}
+
+blockquote footer {
+  text-align: right;
+  padding-right: 3em;
+  font-size:small;
+}
+
+/* font-family does not change font, but needed for font-size, color */
+span.math.display {
+  font-family: "Lucida Console", Courier, monospace;
+  font-size:1.1em;
+}
+
+.vid {
+  color: #404b8e;  /* 7:1 on its light blue background */
+  background-color: rgb(236,242,254);
+}
+
+/* Classes from the other courses' readings, kept with their look */
+
+/* a list whose items are spaced apart, with nested items kept tight */
+.sublists ul li {margin-top: 1em;}
+.sublists li ul li {margin-top: 0em;}
+
+/* a gray box that sets off a passage, such as a syntax summary */
+.setoff {
+  background-color: rgb(244,244,244);
+  border: 1px solid rgb(100,100,100);
+  border-radius: .75em;
+  padding-top: .5em;
+  padding-left: .5em;
+  padding-right: .5em;
+  margin-bottom: .75em;
+}
+.setoff a {color: #1d4aab;}
+body.quarto-dark .setoff {background-color: #33383e;}
+body.quarto-dark .setoff a {color: #a6bef4;}
+
+/* an answer block, on a tan background */
+.A {
+  display: block;
+  background-color: #F6ECE2;
+  margin-top: .15em;
+}
+body.quarto-dark .A {background-color: #3d3530;}
+
+/* a narrow table, 20% of the text width */
+.table20 {width: 20%;}
+
+/* Books: the sidebar chapter list, the previous/next links, and the
+   section numbers in headings, which the theme sets below 7:1 */
+.sidebar-navigation .sidebar-item-text,
+.sidebar-navigation .sidebar-item-text .chapter-number,
+.sidebar-navigation .sidebar-item-text .chapter-title,
+.nav-page .nav-page-text, .nav-page .chapter-number, .nav-page .chapter-title,
+.quarto-page-breadcrumbs .breadcrumb-item, .quarto-page-breadcrumbs a {
+  color: #4d4d4d;
+}
+h1 .header-section-number, h2 .header-section-number,
+h3 .header-section-number, h4 .header-section-number,
+h1 .chapter-number {
+  color: inherit;
+}
+body.quarto-dark .sidebar-navigation .sidebar-item-text,
+body.quarto-dark .sidebar-navigation .sidebar-item-text .chapter-number,
+body.quarto-dark .sidebar-navigation .sidebar-item-text .chapter-title {
+  color: #e4e7ea;
+}
+body.quarto-dark .nav-page .nav-page-text,
+body.quarto-dark .nav-page .chapter-number,
+body.quarto-dark .nav-page .chapter-title,
+body.quarto-dark .quarto-page-breadcrumbs .breadcrumb-item,
+body.quarto-dark .quarto-page-breadcrumbs a {
+  color: #c8ccd0;
+}
+/* the active sidebar item and the table-of-contents section numbers,
+   which the theme sets with more specific selectors */
+.sidebar-navigation .sidebar-link.active,
+.sidebar-navigation .sidebar-link.active .chapter-number,
+.sidebar-navigation .sidebar-link.active .chapter-title {color: #404040 !important;}
+#TOC .header-section-number, nav[role="doc-toc"] .header-section-number {
+  color: inherit !important;
+}
+body.quarto-dark .sidebar-navigation .sidebar-link.active,
+body.quarto-dark .sidebar-navigation .sidebar-link.active .chapter-number,
+body.quarto-dark .sidebar-navigation .sidebar-link.active .chapter-title {
+  color: #eef0f2 !important;
+}
+/* the breadcrumb trail at the top of a book page, on the gray bar */
+.quarto-page-breadcrumbs .breadcrumb-item,
+.quarto-page-breadcrumbs .breadcrumb-item a,
+.quarto-page-breadcrumbs .breadcrumb-item a span {color: #404040 !important;}
+body.quarto-dark .quarto-page-breadcrumbs .breadcrumb-item,
+body.quarto-dark .quarto-page-breadcrumbs .breadcrumb-item a,
+body.quarto-dark .quarto-page-breadcrumbs .breadcrumb-item a span {
+  color: #eef0f2 !important;
+}
+
+/* kableExtra striped tables keep light stripes in dark mode */
+body.quarto-dark .table-striped > tbody > tr:nth-of-type(odd) > *,
+body.quarto-dark .table-hover > tbody > tr:hover > * {
+  background-color: #32363b !important;
+  color: #dee2e6 !important;
+  --bs-table-accent-bg: transparent;
+}
+
+/* display equations written as MathML (html-math-method: mathml), which
+   needs no script, so equations render in Canvas: room above and below */
+math[display="block"] {
+  margin: .75em 0;
+  font-size: 1em;
+}
+
+/* knitr::kable tables get the Bootstrap class "small", .875em, below the
+   .90em minimum for course text */
+table.small, .table.small {font-size: .9em;}
+/* inline code in a table: at the default .85em, a table at .8em puts it
+   at 11.6px; .9em keeps it at least 12px (9pt) for ADA */
+table :not(pre) > code {font-size: .9em;}
+
+/* ADA: leaflet/mapview map controls (attribution, scale bar, layer
+   button label) default to 10-11px; keep them at 12px (9pt) */
+.leaflet-container .leaflet-control-attribution,
+.leaflet-container .leaflet-control-scale-line,
+.leaflet-container .easy-button-button,
+.leaflet-container .easy-button-button * {font-size: 12px;}
+
+
+/* Quarto sets margin notes and margin captions at .825rem, below the
+   .90em minimum for course text */
+.column-margin, .margin-caption, div.aside, aside {font-size: .9em;}
+/* a caption inside a margin note inherits the .9em, not .9 of it */
+.column-margin figcaption {font-size: 1em;}
+/* a footnote number in the margin is Bootstrap's .75em of the margin's
+   .9em, about 8pt, below Ally's 9pt minimum */
+.column-margin sup, div.aside sup, aside sup {font-size: .9em;}
+
+/* Book chapters (the ML book uses this stylesheet too, Dec 2026):
+   a question box paired with .A above */
+.Q {
+  display: block;
+  background-color: #F6ECE2;
+  color: #584b3e;
+  line-height: 1.75em;
+}
+.Q a, .A a {color: #1a3f8f !important;}
+/* a list marked with dashes instead of bullets */
+.dash-list > ul {list-style: none; padding-left: 1.2em;}
+.dash-list > ul > li::before {content: "– "; margin-left: -1.2em;}
+.dash-list > ul > li > p {display: inline;}
+.dash-list > ul > li {margin-bottom: 0.6em;}
+/* ADA contrast: kableExtra header rows with a background color, and
+   footnote markers, at 7:1 */
+th[style*="background-color"] {color: #212529 !important;}
+.table > tbody > tr > td {color: inherit;}
+sup, .footnote-ref {color: #54585b;}
+/* ADA: the book's search button, at least 24px to select with a pointer */
+.aa-SubmitButton {min-height: 24px;}
+/* fig-align center for an htmlwidget, such as a plotly chart, narrower
+   than the page: center the widget, as for an image */
+.quarto-figure-center .html-widget {margin-left: auto; margin-right: auto;}
