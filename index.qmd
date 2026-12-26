@@ -1,0 +1,20 @@
+# Preface {.unnumbered}
+
+Here find an introduction to data analysis using one of the primary and comprehensive languages of data science, R, in conjunction with the simplified R functions via my `lessR` package, which integrates with the R ecosystem. 
+
+The basis for these readings are my article in the *Journal of Statistics and Data Science Education* and two books. Much more information is available in the sources.
+
+::: {.callout-tip title="lessR"}
+Gerbing, D. W (2021). Enhancement of the Command-Line Environment for use in the Introductory Statistics Course and Beyond. *Journal of Statistics and Data Science Education*, 29(3), 251-266. DOI: 10.1080/26939169.2021.1999871. 
+
+Gerbing, D. W. (2023). *R Data Analysis without Programming: Explanation and Interpretation*, 2nd edition, NY: Routledge Publishing, ISBN: 978-1-032-24403-7.
+
+Gerbing, D. W. (April, 2027). *R Data Visualization: Derive Meaning from Data*, CRC Press, 2nd edition, ISBN: 978-1-138-59963-5.
+:::
+
+
+The written material in this reading shows you how to use R. The linked videos embedded in the material show R running the corresponding instructions.
+
+<hr>
+
+If you are already a knowledgable Python user and wish to use Python, similar functionality is available with my [lessPython package](https://web.pdx.edu/~gerbing/lessR/lessPy_setup.html). Realize, however, that instruction in this course is with R, but the lessPy functions are identical to the lessR functions, adjusted for syntax differences, so Python users have no problem converting the R instructions to their Python equivalent
